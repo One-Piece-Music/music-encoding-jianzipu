@@ -18,9 +18,7 @@
   CONTACT: info@music-encoding.org
 -->
 <?xml-model href="../validation/mei_odds.rng" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
-<?xml-model href="../validation/mei_odds.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
-<specGrp xmlns="http://www.tei-c.org/ns/1.0" xmlns:rng="http://relaxng.org/ns/structure/1.0"
-  xmlns:sch="http://purl.oclc.org/dsdl/schematron" xml:id="module.MEI.namesdates">
+<?xml-model href="../validation/mei_odds.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?><specGrp xmlns="http://www.tei-c.org/ns/1.0" xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xml:id="module.MEI.namesdates">
   <moduleSpec ident="MEI.namesdates">
     <desc xml:lang="en">Names and dates component declarations.</desc>
   </moduleSpec>
@@ -67,8 +65,7 @@
   </classSpec>
   <elementSpec ident="addName" module="MEI.namesdates">
     <gloss xml:lang="en">additional name</gloss>
-    <desc xml:lang="en">Contains an additional name component, such as a nickname, epithet, or
-      alias, or any other descriptive phrase used within a personal name.</desc>
+    <desc xml:lang="en">Contains an additional name component, such as a nickname, epithet, or alias, or any other descriptive phrase used within a personal name.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.bibl"/>
@@ -93,8 +90,7 @@
     </remarks>
   </elementSpec>
   <elementSpec ident="bloc" module="MEI.namesdates">
-    <desc xml:lang="en">Contains the name of a geopolitical unit consisting of two or more nation states or
-      countries.</desc>
+    <desc xml:lang="en">Contains the name of a geopolitical unit consisting of two or more nation states or countries.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.bibl"/>
@@ -120,8 +116,7 @@
   </elementSpec>
   <elementSpec ident="corpName" module="MEI.namesdates">
     <gloss xml:lang="en">corporate name</gloss>
-    <desc xml:lang="en">Identifies an organization or group of people that acts as a single
-      entity.</desc>
+    <desc xml:lang="en">Identifies an organization or group of people that acts as a single entity.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.bibl"/>
@@ -142,19 +137,12 @@
       </rng:zeroOrMore>
     </content>
     <remarks xml:lang="en">
-      <p>Examples of corporate entities include names of associations, institutions, business firms,
-        non-profit enterprises, governments, government agencies, projects, programs, religious
-        bodies, churches, conferences, athletic contests, exhibitions, expeditions, fairs, and
-        ships. Usually, secondary name parts are encoded in <gi scheme="MEI">corpName</gi>
-        sub-elements. The name of the list from which a controlled value is taken may be recorded
-        using the <att>auth</att> attribute.</p>
+      <p>Examples of corporate entities include names of associations, institutions, business firms, non-profit enterprises, governments, government agencies, projects, programs, religious bodies, churches, conferences, athletic contests, exhibitions, expeditions, fairs, and ships. Usually, secondary name parts are encoded in <gi scheme="MEI">corpName</gi> sub-elements. The name of the list from which a controlled value is taken may be recorded using the <att>auth</att> attribute.</p>
       <p>The model of this element is based on the <ref target="https://www.loc.gov/ead/EAD3taglib/EAD3-TL-eng.html#elem-corpname">corpname</ref> element of the Encoded Archival Description (EAD).</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="country" module="MEI.namesdates">
-    <desc xml:lang="en">Contains the name of a geopolitical unit, such as a nation, country, colony, or
-      commonwealth, larger than or administratively superior to a region and smaller than a
-      bloc.</desc>
+    <desc xml:lang="en">Contains the name of a geopolitical unit, such as a nation, country, colony, or commonwealth, larger than or administratively superior to a region and smaller than a bloc.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.bibl"/>
@@ -179,8 +167,7 @@
     </remarks>
   </elementSpec>
   <elementSpec ident="district" module="MEI.namesdates">
-    <desc xml:lang="en">Contains the name of any kind of subdivision of a settlement, such as a parish, ward, or
-      other administrative or geographic unit.</desc>
+    <desc xml:lang="en">Contains the name of any kind of subdivision of a settlement, such as a parish, ward, or other administrative or geographic unit.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.bibl"/>
@@ -206,8 +193,7 @@
   </elementSpec>
   <elementSpec ident="famName" module="MEI.namesdates">
     <gloss xml:lang="en">family name</gloss>
-    <desc xml:lang="en">Contains a family (inherited) name, as opposed to a given, baptismal, or
-      nick name.</desc>
+    <desc xml:lang="en">Contains a family (inherited) name, as opposed to a given, baptismal, or nick name.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.bibl"/>
@@ -256,8 +242,7 @@
   </elementSpec>
   <elementSpec ident="genName" module="MEI.namesdates">
     <gloss xml:lang="en">generational name component</gloss>
-    <desc xml:lang="en">Contains a name component used to distinguish otherwise
-      similar names on the basis of the relative ages or generations of the persons named.</desc>
+    <desc xml:lang="en">Contains a name component used to distinguish otherwise similar names on the basis of the relative ages or generations of the persons named.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.bibl"/>
@@ -283,8 +268,7 @@
   </elementSpec>
   <elementSpec ident="geogFeat" module="MEI.namesdates">
     <gloss xml:lang="en">geographical feature name</gloss>
-    <desc xml:lang="en">Contains a common noun identifying a geographical
-      feature.</desc>
+    <desc xml:lang="en">Contains a common noun identifying a geographical feature.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.bibl"/>
@@ -310,8 +294,7 @@
   </elementSpec>
   <elementSpec ident="geogName" module="MEI.namesdates">
     <gloss xml:lang="en">geographic name</gloss>
-    <desc xml:lang="en">The proper noun designation for a place, natural feature, or political
-      jurisdiction.</desc>
+    <desc xml:lang="en">The proper noun designation for a place, natural feature, or political jurisdiction.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.bibl"/>
@@ -332,20 +315,13 @@
       </rng:zeroOrMore>
     </content>
     <remarks xml:lang="en">
-      <p>Examples include Black Forest; Baltimore, Maryland; and Quartier Latin, Paris. Geographic
-        name parts can be encoded using <gi scheme="MEI">geogName</gi> sub-elements. For greater
-        specificity, however, use <gi scheme="MEI">district</gi>, <gi scheme="MEI">settlement</gi>,
-        <gi scheme="MEI">region</gi>, <gi scheme="MEI">country</gi>, and <gi scheme="MEI">bloc</gi>
-        sub-elements. The name of the list from which a controlled value is taken, such as the
-        Thesaurus of Geographic Names (TGN), may be recorded using the <att>auth</att>
-        attribute.</p>
+      <p>Examples include Black Forest; Baltimore, Maryland; and Quartier Latin, Paris. Geographic name parts can be encoded using <gi scheme="MEI">geogName</gi> sub-elements. For greater specificity, however, use <gi scheme="MEI">district</gi>, <gi scheme="MEI">settlement</gi>, <gi scheme="MEI">region</gi>, <gi scheme="MEI">country</gi>, and <gi scheme="MEI">bloc</gi> sub-elements. The name of the list from which a controlled value is taken, such as the Thesaurus of Geographic Names (TGN), may be recorded using the <att>auth</att> attribute.</p>
       <p>The model of this element is based on the <ref target="https://www.loc.gov/ead/EAD3taglib/EAD3-TL-eng.html#elem-geogname">geogname</ref> element of the Encoded Archival Description (EAD).</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="nameLink" module="MEI.namesdates">
     <gloss xml:lang="en">name link</gloss>
-    <desc xml:lang="en">Contains a connecting phrase or link used within a name but not regarded as
-      part of it, such as "van der" or "of", "from", etc.</desc>
+    <desc xml:lang="en">Contains a connecting phrase or link used within a name but not regarded as part of it, such as "van der" or "of", "from", etc.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.bibl"/>
@@ -371,8 +347,7 @@
   </elementSpec>
   <elementSpec ident="periodName" module="MEI.namesdates">
     <gloss xml:lang="en">period name</gloss>
-    <desc xml:lang="en">A label that describes a period of time, such as 'Baroque' or '3rd Style
-      period'.</desc>
+    <desc xml:lang="en">A label that describes a period of time, such as 'Baroque' or '3rd Style period'.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.bibl"/>
@@ -393,14 +368,12 @@
       </rng:zeroOrMore>
     </content>
     <remarks xml:lang="en">
-      <p>The name of the list from which a controlled value is taken may be recorded using the
-        <att>auth</att> attribute.</p>
+      <p>The name of the list from which a controlled value is taken may be recorded using the <att>auth</att> attribute.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="persName" module="MEI.namesdates">
     <gloss xml:lang="en">personal name</gloss>
-    <desc xml:lang="en">Designation for an individual, including any or all of that individual's
-      forenames, surnames, honorific titles, and added names.</desc>
+    <desc xml:lang="en">Designation for an individual, including any or all of that individual's forenames, surnames, honorific titles, and added names.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.bibl"/>
@@ -422,17 +395,13 @@
       </rng:zeroOrMore>
     </content>
     <remarks xml:lang="en">
-      <p>Parts of a personal name may be captured using <gi scheme="MEI">persName</gi> sub-elements.
-        For greater specificity, however, use foreName, famName, genName, addName, genName,
-        nameLink, and roleName elements. The name of the list from which a controlled value for
-        persName is taken may be recorded using the <att>auth</att> attribute.</p>
+      <p>Parts of a personal name may be captured using <gi scheme="MEI">persName</gi> sub-elements. For greater specificity, however, use foreName, famName, genName, addName, genName, nameLink, and roleName elements. The name of the list from which a controlled value for persName is taken may be recorded using the <att>auth</att> attribute.</p>
       <p>The model of this element is based on the <ref target="https://www.loc.gov/ead/EAD3taglib/EAD3-TL-eng.html#elem-persname">persname</ref> element of the Encoded Archival Description (EAD).</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="postBox" module="MEI.namesdates">
     <gloss xml:lang="en">postal box or post office box</gloss>
-    <desc xml:lang="en">Contains a number or other identifier for some postal
-      delivery point other than a street address.</desc>
+    <desc xml:lang="en">Contains a number or other identifier for some postal delivery point other than a street address.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -454,8 +423,7 @@
   </elementSpec>
   <elementSpec ident="postCode" module="MEI.namesdates">
     <gloss xml:lang="en">postal code</gloss>
-    <desc xml:lang="en">Contains a numerical or alphanumeric code used as part of a postal address
-      to simplify sorting or delivery of mail.</desc>
+    <desc xml:lang="en">Contains a numerical or alphanumeric code used as part of a postal address to simplify sorting or delivery of mail.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -476,8 +444,7 @@
     </remarks>
   </elementSpec>
   <elementSpec ident="region" module="MEI.namesdates">
-    <desc xml:lang="en">Contains the name of an administrative unit such as a state, province, or county, larger
-      than a settlement, but smaller than a country.</desc>
+    <desc xml:lang="en">Contains the name of an administrative unit such as a state, province, or county, larger than a settlement, but smaller than a country.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.bibl"/>
@@ -503,8 +470,7 @@
   </elementSpec>
   <elementSpec ident="roleName" module="MEI.namesdates">
     <gloss xml:lang="en">role name</gloss>
-    <desc xml:lang="en">Contains a name component which indicates that the referent has a particular
-      role or position in society, such as an official title or rank.</desc>
+    <desc xml:lang="en">Contains a name component which indicates that the referent has a particular role or position in society, such as an official title or rank.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.bibl"/>
@@ -529,8 +495,7 @@
     </remarks>
   </elementSpec>
   <elementSpec ident="settlement" module="MEI.namesdates">
-    <desc xml:lang="en">Contains the name of a settlement such as a city, town, or village identified as a single
-      geopolitical or administrative unit.</desc>
+    <desc xml:lang="en">Contains the name of a settlement such as a city, town, or village identified as a single geopolitical or administrative unit.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.bibl"/>
@@ -555,8 +520,7 @@
     </remarks>
   </elementSpec>
   <elementSpec ident="street" module="MEI.namesdates">
-    <desc xml:lang="en">full street address including any name or number identifying a building as well as the
-      name of the street or route on which it is located.</desc>
+    <desc xml:lang="en">full street address including any name or number identifying a building as well as the name of the street or route on which it is located.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -579,8 +543,7 @@
   </elementSpec>
   <elementSpec ident="styleName" module="MEI.namesdates">
     <gloss xml:lang="en">style name</gloss>
-    <desc xml:lang="en">A label for a characteristic style of writing or performance, such as
-      'bebop' or 'rock-n-roll'.</desc>
+    <desc xml:lang="en">A label for a characteristic style of writing or performance, such as 'bebop' or 'rock-n-roll'.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.bibl"/>
@@ -601,9 +564,7 @@
       </rng:zeroOrMore>
     </content>
     <remarks xml:lang="en">
-      <p>Do not confuse this element with the <gi scheme="MEI">periodName</gi> element. The name of
-        the list from which a controlled value is taken may be recorded using the <att>auth</att>
-        attribute.</p>
+      <p>Do not confuse this element with the <gi scheme="MEI">periodName</gi> element. The name of the list from which a controlled value is taken may be recorded using the <att>auth</att> attribute.</p>
     </remarks>
   </elementSpec>
 </specGrp>

@@ -18,9 +18,7 @@
   CONTACT: info@music-encoding.org
 -->
 <?xml-model href="../validation/mei_odds.rng" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
-<?xml-model href="../validation/mei_odds.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
-<specGrp xmlns="http://www.tei-c.org/ns/1.0" xmlns:rng="http://relaxng.org/ns/structure/1.0"
-  xmlns:sch="http://purl.oclc.org/dsdl/schematron" xml:id="module.MEI.cmn">
+<?xml-model href="../validation/mei_odds.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?><specGrp xmlns="http://www.tei-c.org/ns/1.0" xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xml:id="module.MEI.cmn">
   <moduleSpec ident="MEI.cmn">
     <desc xml:lang="en">Common Music Notation (CMN) repertoire component declarations.</desc>
   </moduleSpec>
@@ -175,8 +173,7 @@
             <desc xml:lang="en">Highest to lowest pitch.</desc>
           </valItem>
           <valItem ident="nonarp">
-            <desc xml:lang="en">Non-arpeggiated style (usually rendered with a preceding bracket instead of a wavy
-              line).</desc>
+            <desc xml:lang="en">Non-arpeggiated style (usually rendered with a preceding bracket instead of a wavy line).</desc>
           </valItem>
         </valList>
       </attDef>
@@ -193,8 +190,7 @@
     <desc xml:lang="en">Attributes indicating cross-staff beaming.</desc>
     <attList>
       <attDef ident="beam.with" usage="opt">
-        <desc xml:lang="en">In the case of cross-staff beams, the beam.with attribute is used to indicate which
-          staff the beam is connected to; that is, the staff above or the staff below.</desc>
+        <desc xml:lang="en">In the case of cross-staff beams, the beam.with attribute is used to indicate which staff the beam is connected to; that is, the staff above or the staff below.</desc>
         <datatype>
           <rng:ref name="data.NEIGHBORINGLAYER"/>
         </datatype>
@@ -202,37 +198,24 @@
     </attList>
   </classSpec>
   <classSpec ident="att.beaming.log" module="MEI.cmn" type="atts">
-    <desc xml:lang="en">Used by layerDef, staffDef, and scoreDef to provide default values for attributes in the
-      logical domain related to beaming.</desc>
+    <desc xml:lang="en">Used by layerDef, staffDef, and scoreDef to provide default values for attributes in the logical domain related to beaming.</desc>
     <attList>
       <attDef ident="beam.group" usage="opt">
-        <desc xml:lang="en">Provides an example of how automated beaming (including secondary beams) is to be
-          performed.</desc>
+        <desc xml:lang="en">Provides an example of how automated beaming (including secondary beams) is to be performed.</desc>
         <datatype>
           <rng:data type="string"/>
         </datatype>
       </attDef>
       <attDef ident="beam.rests" usage="opt">
-        <desc xml:lang="en">Indicates whether automatically-drawn beams should include rests shorter than a
-          quarter note duration.</desc>
+        <desc xml:lang="en">Indicates whether automatically-drawn beams should include rests shorter than a quarter note duration.</desc>
         <datatype>
           <rng:ref name="data.BOOLEAN"/>
         </datatype>
       </attDef>
     </attList>
     <remarks xml:lang="en">
-      <p>The <att>beam.group</att> attribute can be used to set a default beaming pattern to be used
-        when no beaming is indicated at the event level. <att>beam.group</att> must contain a
-        comma-separated list of time values that add up to a measure, <abbr>e.g.</abbr>, in 4/4 time '4,4,4,4'
-        indicates each quarter note worth of shorter notes would be beamed together. Parentheses can
-        be used to indicate sub-groupings of secondary beams. For example, '(4.,4.,4.)' in 9/8 meter
-        indicates one outer beam per measure with secondary beams broken at each dotted quarter
-        duration, while a measure of 16th notes in 4/4 with <att>beam.group</att> equal to
-        '(4,4),(4,4)' will result in a primary beam covering all the notes and secondary beams for
-        each group of 4 notes. This beaming "directive" can be overridden by using <gi scheme="MEI"
-        >beam</gi> elements. If neither <gi scheme="MEI">beam</gi> elements or the
-        <att>beam.group</att> attribute is used, then no beaming is rendered. Beaming can be
-        explicitly 'turned off' by setting <att>beam.group</att> to an empty string.</p>
+      <p>The <att>beam.group</att> attribute can be used to set a default beaming pattern to be used when no beaming is indicated at the event level. <att>beam.group</att> must contain a comma-separated list of time values that add up to a measure, <abbr>e.g.</abbr>, in 4/4 time '4,4,4,4' indicates each quarter note worth of shorter notes would be beamed together. Parentheses can be used to indicate sub-groupings of secondary beams. For example, '(4.,4.,4.)' in 9/8 meter indicates one outer beam per measure with secondary beams broken at each dotted quarter duration, while a measure of 16th notes in 4/4 with <att>beam.group</att> equal to '(4,4),(4,4)' will result in a primary beam covering all the notes and secondary beams for each group of 4 notes. This beaming "directive" can be overridden by using <gi scheme="MEI">beam</gi> elements. If neither <gi scheme="MEI">beam</gi> elements or the <att>beam.group</att> attribute is used, then no beaming is rendered. Beaming can be explicitly
+        'turned off' by setting <att>beam.group</att> to an empty string.</p>
     </remarks>
   </classSpec>
   <classSpec ident="att.beamPresent" module="MEI.cmn" type="atts">
@@ -254,8 +237,7 @@
         <valList type="closed">
           <valItem ident="acc">
             <gloss xml:lang="en">accelerando</gloss>
-            <desc xml:lang="en">means that the secondary beams become progressively more distant
-              toward the end of the beam.</desc>
+            <desc xml:lang="en">means that the secondary beams become progressively more distant toward the end of the beam.</desc>
           </valItem>
           <valItem ident="mixed">
             <gloss xml:lang="en">mixed acc and rit</gloss>
@@ -263,13 +245,11 @@
           </valItem>
           <valItem ident="rit">
             <gloss xml:lang="en">ritardando</gloss>
-            <desc xml:lang="en">indicates that the secondary beams get progressively closer together
-            toward the end of the beam.</desc>
+            <desc xml:lang="en">indicates that the secondary beams get progressively closer together toward the end of the beam.</desc>
           </valItem>
           <valItem ident="norm">
             <gloss xml:lang="en">normal</gloss>
-            <desc xml:lang="en">indicates that the secondary beams are equidistant along the course of
-              the beam.</desc>
+            <desc xml:lang="en">indicates that the secondary beams are equidistant along the course of the beam.</desc>
           </valItem>
         </valList>
       </attDef>
@@ -279,21 +259,7 @@
           <rng:ref name="data.BEAMPLACE"/>
         </datatype>
         <constraintSpec ident="check_beam_place" scheme="schematron">
-          <constraint>
-            <sch:rule
-              context="mei:beam[@place eq 'mixed' and not(descendant::mei:*[local-name() eq 'note' or local-name() eq 'chord'][@staff != ./@staff] or descendant::mei:*[local-name() eq 'note' or local-name() eq 'chord'][@staff != ancestor::mei:staff/@n])]">
-              <sch:assert test="count(descendant::mei:*[local-name() eq 'note' or local-name() eq 'chord'][@stem.dir]) = count(descendant::mei:*[local-name() eq 'note' or local-name() eq 'chord'])" role="warning"
-                >Stem directions should be specified for all notes and chords under the
-                beam.</sch:assert>
-              <sch:assert test="count(distinct-values(descendant::mei:*[local-name() eq 'note' or local-name() eq 'chord']/@stem.dir)) != 1"
-                >Opposing stem directions are required for a beam with @place="mixed".</sch:assert>
-            </sch:rule>
-            <sch:rule
-              context="mei:beam[@place eq 'mixed' and (descendant::mei:*[local-name() eq 'note' or local-name() eq 'chord'][@staff != ./@staff] or descendant::mei:*[local-name() eq 'note' or local-name() eq 'chord'][@staff != ancestor::mei:staff/@n]) and count(descendant::mei:*[local-name() eq 'note' or local-name() eq 'chord']/@stem.dir) = count(descendant::mei:*[local-name() eq 'note' or local-name() eq 'chord'])]">
-              <sch:assert test="count(distinct-values(descendant::mei:*[local-name() eq 'note' or local-name() eq 'chord']/@stem.dir)) != 1"
-                >Opposing stem directions are required for a beam with @place="mixed".</sch:assert>
-            </sch:rule>
-          </constraint>
+          <constraint> <sch:rule context="mei:beam[@place eq 'mixed' and not(descendant::mei:*[local-name() eq 'note' or local-name() eq 'chord'][@staff != ./@staff] or descendant::mei:*[local-name() eq 'note' or local-name() eq 'chord'][@staff != ancestor::mei:staff/@n])]"> <sch:assert test="count(descendant::mei:*[local-name() eq 'note' or local-name() eq 'chord'][@stem.dir]) = count(descendant::mei:*[local-name() eq 'note' or local-name() eq 'chord'])" role="warning">Stem directions should be specified for all notes and chords under the beam.</sch:assert> <sch:assert test="count(distinct-values(descendant::mei:*[local-name() eq 'note' or local-name() eq 'chord']/@stem.dir)) != 1">Opposing stem directions are required for a beam with @place="mixed".</sch:assert> </sch:rule> <sch:rule context="mei:beam[@place eq 'mixed' and (descendant::mei:*[local-name() eq 'note' or local-name() eq 'chord'][@staff != ./@staff] or descendant::mei:*[local-name() eq 'note' or local-name() eq 'chord'][@staff != ancestor::mei:staff/@n]) and count(descendant::mei:*[local-name() eq 'note' or local-name() eq 'chord']/@stem.dir) = count(descendant::mei:*[local-name() eq 'note' or local-name() eq 'chord'])]"> <sch:assert test="count(distinct-values(descendant::mei:*[local-name() eq 'note' or local-name() eq 'chord']/@stem.dir)) != 1">Opposing stem directions are required for a beam with @place="mixed".</sch:assert> </sch:rule> </constraint>
         </constraintSpec>
       </attDef>
       <attDef ident="slash" usage="opt">
@@ -314,9 +280,7 @@
     <desc xml:lang="en">Attributes that capture information about secondary beaming.</desc>
     <attList>
       <attDef ident="breaksec" usage="opt">
-        <desc xml:lang="en">Presence of this attribute indicates that the secondary beam should be broken
-          following this note/chord. The value of the attribute records the number of beams which
-          should remain unbroken.</desc>
+        <desc xml:lang="en">Presence of this attribute indicates that the secondary beam should be broken following this note/chord. The value of the attribute records the number of beams which should remain unbroken.</desc>
         <datatype>
           <rng:data type="positiveInteger"/>
         </datatype>
@@ -340,8 +304,7 @@
     </classes>
     <attList>
       <attDef ident="beatdef" usage="opt">
-        <desc xml:lang="en">Indicates the performed duration represented by the beatRpt symbol; expressed in time
-          signature denominator units.</desc>
+        <desc xml:lang="en">Indicates the performed duration represented by the beatRpt symbol; expressed in time signature denominator units.</desc>
         <datatype>
           <rng:data type="decimal">
             <rng:param name="pattern">\d+(\.\d+)?</rng:param>
@@ -434,17 +397,13 @@
     </classes>
   </classSpec>
   <classSpec ident="att.chord.vis.cmn" module="MEI.cmn" type="atts">
-    <desc xml:lang="en">Visual domain attributes for chord. The slur, slur.dir, slur.rend, tie, tie.dir, and
-      tie.rend attributes here are "syntactic sugar" for these attributes on each of the chord's
-      individual notes. The values here apply to all the notes in the chord. If some notes are
-      slurred or tied while others aren't, then the individual note attributes must be used.</desc>
+    <desc xml:lang="en">Visual domain attributes for chord. The slur, slur.dir, slur.rend, tie, tie.dir, and tie.rend attributes here are "syntactic sugar" for these attributes on each of the chord's individual notes. The values here apply to all the notes in the chord. If some notes are slurred or tied while others aren't, then the individual note attributes must be used.</desc>
     <classes>
       <memberOf key="att.beamSecondary"/>
     </classes>
   </classSpec>
   <classSpec ident="att.cutout" module="MEI.cmn" type="atts">
-    <desc xml:lang="en">Attributes that indicate how to render the staff lines of the measure containing an
-      element belonging to this attribute class.</desc>
+    <desc xml:lang="en">Attributes that indicate how to render the staff lines of the measure containing an element belonging to this attribute class.</desc>
     <attList>
       <attDef ident="cutout" usage="opt">
         <desc xml:lang="en">"Cut-out" style.</desc>
@@ -460,13 +419,10 @@
     <desc xml:lang="en">Logical domain attributes.</desc>
   </classSpec>
   <classSpec ident="att.expandable" module="MEI.cmn" type="atts">
-    <desc xml:lang="en">Attributes that indicate whether to render a repeat symbol or the source material to which
-      it refers.</desc>
+    <desc xml:lang="en">Attributes that indicate whether to render a repeat symbol or the source material to which it refers.</desc>
     <attList>
       <attDef ident="expand" usage="opt">
-        <desc xml:lang="en">Indicates whether to render a repeat symbol or the source material to which it refers.
-          A value of 'true' renders the source material, while 'false' displays the repeat
-          symbol.</desc>
+        <desc xml:lang="en">Indicates whether to render a repeat symbol or the source material to which it refers. A value of 'true' renders the source material, while 'false' displays the repeat symbol.</desc>
         <datatype>
           <rng:ref name="data.BOOLEAN"/>
         </datatype>
@@ -494,9 +450,7 @@
     <attList>
       <attDef ident="gliss" usage="opt">
         <gloss xml:lang="en">glissando</gloss>
-        <desc xml:lang="en">Indicates that this element participates in a glissando. If visual information about
-          the glissando needs to be recorded, then a <gi scheme="MEI">gliss</gi> element should be
-          employed instead.</desc>
+        <desc xml:lang="en">Indicates that this element participates in a glissando. If visual information about the glissando needs to be recorded, then a <gi scheme="MEI">gliss</gi> element should be employed instead.</desc>
         <datatype>
           <rng:ref name="data.GLISSANDO"/>
         </datatype>
@@ -513,12 +467,10 @@
     </classes>
   </classSpec>
   <classSpec ident="att.graced" module="MEI.cmn" type="atts">
-    <desc xml:lang="en">Attributes that mark a note or chord as a "grace", how it should "steal" time, and how
-      much time should be allotted to the grace note/chord.</desc>
+    <desc xml:lang="en">Attributes that mark a note or chord as a "grace", how it should "steal" time, and how much time should be allotted to the grace note/chord.</desc>
     <attList>
       <attDef ident="grace" usage="opt">
-        <desc xml:lang="en">Marks a note or chord as a "grace" (without a definite performed duration) and records
-          from which other note/chord it should "steal" time.</desc>
+        <desc xml:lang="en">Marks a note or chord as a "grace" (without a definite performed duration) and records from which other note/chord it should "steal" time.</desc>
         <datatype>
           <rng:ref name="data.GRACE"/>
         </datatype>
@@ -539,8 +491,7 @@
     </classes>
     <attList>
       <attDef ident="attach" usage="opt">
-        <desc xml:lang="en">Records whether the grace note group is attached to the following event or to the
-          preceding one. The usual name for the latter is "Nachschlag".</desc>
+        <desc xml:lang="en">Records whether the grace note group is attached to the following event or to the preceding one. The usual name for the latter is "Nachschlag".</desc>
         <valList type="closed">
           <valItem ident="pre">
             <desc xml:lang="en">Attached to the preceding event.</desc>
@@ -565,8 +516,7 @@
     </classes>
     <attList>
       <attDef ident="form" usage="req">
-        <desc xml:lang="en">Captures the visual rendition and function of the hairpin; that is, whether it
-          indicates an increase or a decrease in volume.</desc>
+        <desc xml:lang="en">Captures the visual rendition and function of the hairpin; that is, whether it indicates an increase or a decrease in volume.</desc>
         <valList type="closed">
           <valItem ident="cres">
             <desc xml:lang="en">Crescendo; <abbr>i.e.</abbr>, louder.</desc>
@@ -577,8 +527,7 @@
         </valList>
       </attDef>
       <attDef ident="niente" usage="opt">
-        <desc xml:lang="en">Indicates that the hairpin starts from or ends in silence. Often rendered as a small
-          circle attached to the closed end of the hairpin. See Gould, p. 108.</desc>
+        <desc xml:lang="en">Indicates that the hairpin starts from or ends in silence. Often rendered as a small circle attached to the closed end of the hairpin. See Gould, p. 108.</desc>
         <datatype>
           <rng:ref name="data.BOOLEAN"/>
         </datatype>
@@ -593,8 +542,7 @@
     </classes>
   </classSpec>
   <classSpec ident="att.harpPedal.log" module="MEI.cmn" type="atts">
-    <desc xml:lang="en">Logical domain attributes. The pedal setting, <abbr>i.e.</abbr>, flat, natural, or sharp, for each
-      diatonic pitch name is indicated by the seven letter-named attributes.</desc>
+    <desc xml:lang="en">Logical domain attributes. The pedal setting, <abbr>i.e.</abbr>, flat, natural, or sharp, for each diatonic pitch name is indicated by the seven letter-named attributes.</desc>
     <classes>
       <memberOf key="att.controlEvent"/>
       <memberOf key="att.startEndId"/>
@@ -666,9 +614,7 @@
     </classes>
   </classSpec>
   <classSpec ident="att.lvPresent" module="MEI.cmn" type="atts">
-    <desc xml:lang="en">Attributes that indicate the presence of an l.v. (laissez vibrer) marking attached to a
-      feature. If visual information about the lv sign needs to be recorded, then an <gi
-      scheme="MEI">lv</gi> element should be employed.</desc>
+    <desc xml:lang="en">Attributes that indicate the presence of an l.v. (laissez vibrer) marking attached to a feature. If visual information about the lv sign needs to be recorded, then an <gi scheme="MEI">lv</gi> element should be employed.</desc>
     <attList>
       <attDef ident="lv" usage="opt">
         <desc xml:lang="en">Indicates the attachment of an l.v. (laissez vibrer) sign to this element.</desc>
@@ -679,23 +625,14 @@
     </attList>
   </classSpec>
   <classSpec ident="att.measure.log" module="MEI.cmn" type="atts">
-    <desc xml:lang="en">Logical domain attributes. The n attribute contains a name or number associated with the
-      measure (Read, p. 445). Often, this is an integer, but not always. For example, some measures,
-      especially incomplete measures or those under an ending mark, may have labels that contain an
-      integer plus a suffix, such as '12a'. Measures may even have labels, especially in editorial
-      or analytical uses of MEI, that are entirely non-numeric strings. Measure numbers may be
-      machine-generated instead of encoding them in the markup. However, an explicit measure number
-      should restart numbering with the given value. The join attribute may be used to indicate
-      another measure which metrically completes the current, incomplete one.</desc>
+    <desc xml:lang="en">Logical domain attributes. The n attribute contains a name or number associated with the measure (Read, p. 445). Often, this is an integer, but not always. For example, some measures, especially incomplete measures or those under an ending mark, may have labels that contain an integer plus a suffix, such as '12a'. Measures may even have labels, especially in editorial or analytical uses of MEI, that are entirely non-numeric strings. Measure numbers may be machine-generated instead of encoding them in the markup. However, an explicit measure number should restart numbering with the given value. The join attribute may be used to indicate another measure which metrically completes the current, incomplete one.</desc>
     <classes>
       <memberOf key="att.alignment"/>
       <memberOf key="att.meterConformance.bar"/>
     </classes>
     <attList>
       <attDef ident="left" usage="opt">
-        <desc xml:lang="en">Indicates the visual rendition of the left bar line. It is present here only for
-          facilitation of translation from legacy encodings which use it. Usually, it can be safely
-          ignored.</desc>
+        <desc xml:lang="en">Indicates the visual rendition of the left bar line. It is present here only for facilitation of translation from legacy encodings which use it. Usually, it can be safely ignored.</desc>
         <datatype>
           <rng:ref name="data.BARRENDITION"/>
         </datatype>
@@ -722,8 +659,7 @@
             <desc xml:lang="en">Meter signatures are interchangeable, <abbr>e.g.</abbr>, 3/4 and 6/8.</desc>
           </valItem>
           <valItem ident="mixed">
-            <desc xml:lang="en">Meter signatures with different unit values are used to express a complex metrical
-              pattern that is not expressible using traditional means, such as 2/4+1/8.</desc>
+            <desc xml:lang="en">Meter signatures with different unit values are used to express a complex metrical pattern that is not expressible using traditional means, such as 2/4+1/8.</desc>
           </valItem>
           <valItem ident="other">
             <desc xml:lang="en">Meter signatures in a relationship not covered by the values alternating, interchanging or mixed.</desc>
@@ -812,8 +748,7 @@
     </attList>
   </classSpec>
   <classSpec ident="att.numberPlacement" module="MEI.cmn" type="atts">
-    <desc xml:lang="en">Attributes that record the placement and visibility of numbers that accompany a bowed
-      tremolo or tuplet.</desc>
+    <desc xml:lang="en">Attributes that record the placement and visibility of numbers that accompany a bowed tremolo or tuplet.</desc>
     <attList>
       <attDef ident="num.place" usage="opt">
         <gloss xml:lang="en">number placement</gloss>
@@ -841,10 +776,7 @@
     </classes>
     <attList>
       <attDef ident="coll" usage="opt">
-        <desc xml:lang="en">Indicates whether the octave displacement should be performed simultaneously with the
-          written notes, <abbr>i.e.</abbr>, "coll' ottava". Unlike other octave signs which are indicated by
-          broken lines, coll' ottava typically uses an unbroken line or a series of longer broken
-          lines, ending with a short vertical stroke. See Read, p. 47-48.</desc>
+        <desc xml:lang="en">Indicates whether the octave displacement should be performed simultaneously with the written notes, <abbr>i.e.</abbr>, "coll' ottava". Unlike other octave signs which are indicated by broken lines, coll' ottava typically uses an unbroken line or a series of longer broken lines, ending with a short vertical stroke. See Read, p. 47-48.</desc>
         <valList type="closed">
           <valItem ident="coll">
             <desc xml:lang="en">Coll' ottava (with the octave).</desc>
@@ -884,31 +816,22 @@
       </attDef>
       <attDef ident="func" usage="opt">
         <gloss xml:lang="en">function</gloss>
-        <desc xml:lang="en">Indicates the function of the depressed pedal, but not necessarily the text associated
-          with its use. Use the <gi scheme="MEI">dir</gi> element for such text.</desc>
+        <desc xml:lang="en">Indicates the function of the depressed pedal, but not necessarily the text associated with its use. Use the <gi scheme="MEI">dir</gi> element for such text.</desc>
         <datatype>
           <rng:data type="NMTOKEN"/>
         </datatype>
         <valList type="semi">
           <valItem ident="sustain">
-            <desc xml:lang="en">The sustain pedal, also referred to as the "damper" pedal, allows the piano
-              strings to vibrate sympathetically with the struck strings. It is the right-most and
-              the most frequently used pedal on modern pianos.</desc>
+            <desc xml:lang="en">The sustain pedal, also referred to as the "damper" pedal, allows the piano strings to vibrate sympathetically with the struck strings. It is the right-most and the most frequently used pedal on modern pianos.</desc>
           </valItem>
           <valItem ident="soft">
-            <desc xml:lang="en">The soft pedal, sometimes called the "una corda", "piano", or "half-blow" pedal,
-              reduces the volume and modifies the timbre of the piano. On the modern piano, it is
-              the left-most pedal.</desc>
+            <desc xml:lang="en">The soft pedal, sometimes called the "una corda", "piano", or "half-blow" pedal, reduces the volume and modifies the timbre of the piano. On the modern piano, it is the left-most pedal.</desc>
           </valItem>
           <valItem ident="sostenuto">
-            <desc xml:lang="en">The sostenuto or tone-sustaining pedal allows notes already undamped to continue
-              to ring while other notes are damped normally; that is, on their release by the
-              fingers. This is usually the center pedal of the modern piano.</desc>
+            <desc xml:lang="en">The sostenuto or tone-sustaining pedal allows notes already undamped to continue to ring while other notes are damped normally; that is, on their release by the fingers. This is usually the center pedal of the modern piano.</desc>
           </valItem>
           <valItem ident="silent">
-            <desc xml:lang="en">The silent or practice pedal mutes the volume of the piano so that one may
-              practice quietly. It is sometimes a replacement for the sostenuto pedal, especially on
-              an upright or vertical instrument.</desc>
+            <desc xml:lang="en">The silent or practice pedal mutes the volume of the piano so that one may practice quietly. It is sometimes a replacement for the sostenuto pedal, especially on an upright or vertical instrument.</desc>
           </valItem>
         </valList>
       </attDef>
@@ -922,8 +845,7 @@
     </classes>
   </classSpec>
   <classSpec ident="att.pianoPedals" module="MEI.cmn" type="atts">
-    <desc xml:lang="en">Used by scoreDef and staffDef to provide default description of piano pedal
-      rendition.</desc>
+    <desc xml:lang="en">Used by scoreDef and staffDef to provide default description of piano pedal rendition.</desc>
     <attList>
       <attDef ident="pedal.style" usage="opt">
         <desc xml:lang="en">Determines whether piano pedal marks should be rendered as lines or as terms.</desc>
@@ -945,8 +867,7 @@
     </classes>
   </classSpec>
   <classSpec ident="att.rehearsal" module="MEI.cmn" type="atts">
-    <desc xml:lang="en">Attributes used by scoreDef and staffDef to provide default information about rehearsal
-      numbers/letters.</desc>
+    <desc xml:lang="en">Attributes used by scoreDef and staffDef to provide default information about rehearsal numbers/letters.</desc>
     <attList>
       <attDef ident="reh.enclose" usage="opt">
         <desc xml:lang="en">Describes the enclosing shape for rehearsal marks.</desc>
@@ -1050,13 +971,10 @@
     </classes>
   </classSpec>
   <classSpec ident="att.stems.cmn" module="MEI.cmn" type="atts">
-    <desc xml:lang="en">Attributes that describe the properties of stemmed features; that is, chords and
-      notes.</desc>
+    <desc xml:lang="en">Attributes that describe the properties of stemmed features; that is, chords and notes.</desc>
     <attList>
       <attDef ident="stem.with" usage="opt">
-        <desc xml:lang="en">Contains an indication of which staff a note or chord that logically belongs to the
-          current staff should be visually placed on; that is, the one above or the one
-          below.</desc>
+        <desc xml:lang="en">Contains an indication of which staff a note or chord that logically belongs to the current staff should be visually placed on; that is, the one above or the one below.</desc>
         <datatype>
           <rng:ref name="data.NEIGHBORINGLAYER"/>
         </datatype>
@@ -1184,8 +1102,7 @@
   </classSpec>
   <elementSpec ident="arpeg" module="MEI.cmn">
     <gloss xml:lang="en">arpeggiation</gloss>
-    <desc xml:lang="en">Indicates that the notes of a chord are to be performed successively
-      rather than simultaneously, usually from lowest to highest. Sometimes called a "roll".</desc>
+    <desc xml:lang="en">Indicates that the notes of a chord are to be performed successively rather than simultaneously, usually from lowest to highest. Sometimes called a "roll".</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -1199,21 +1116,11 @@
       <empty/>
     </content>
     <remarks xml:lang="en">
-      <p>The modern arpeggiation symbol is a vertical wavy line preceding the chord. When the notes
-        of the chord are to be performed from highest to lowest, an arrowhead may be added to the
-        lower end of the line. Even though it is redundant, an arrowhead is sometimes added to the
-        upper end of the line for the sake of consistency or when the direction of successive
-        arpeggios alternates. In music for keyboard instruments, sometimes a distinction is made
-        between a single arpeggio in which both hands play successively and simultaneous arpeggios
-        in two hands. In the case of the former, multiple values may be required in the
-        <att>staff</att> and <att>layer</att> attributes. Arpeggios that do not cross staves, but
-        still involve more than one layer require multiple values for the <att>layer</att>
-        attribute.</p>
+      <p>The modern arpeggiation symbol is a vertical wavy line preceding the chord. When the notes of the chord are to be performed from highest to lowest, an arrowhead may be added to the lower end of the line. Even though it is redundant, an arrowhead is sometimes added to the upper end of the line for the sake of consistency or when the direction of successive arpeggios alternates. In music for keyboard instruments, sometimes a distinction is made between a single arpeggio in which both hands play successively and simultaneous arpeggios in two hands. In the case of the former, multiple values may be required in the <att>staff</att> and <att>layer</att> attributes. Arpeggios that do not cross staves, but still involve more than one layer require multiple values for the <att>layer</att> attribute.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="attacca" module="MEI.cmn">
-    <desc xml:lang="en">An instruction to begin the next section or movement of a composition without
-      pause.</desc>
+    <desc xml:lang="en">An instruction to begin the next section or movement of a composition without pause.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -1237,26 +1144,14 @@
       </rng:zeroOrMore>
     </content>
     <constraintSpec ident="attacca_start-type_attributes_required" scheme="schematron">
-      <constraint>
-        <sch:rule context="mei:attacca[not(ancestor::mei:syllable)]">
-          <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the
-            attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert>
-        </sch:rule>
-      </constraint>
+      <constraint> <sch:rule context="mei:attacca[not(ancestor::mei:syllable)]"> <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert> </sch:rule> </constraint>
     </constraintSpec>
     <remarks xml:lang="en">
-      <p>As a specialized directive, <gi scheme="MEI">attacca</gi> is a control element. That is, it
-        can be linked via its attributes to other events. The starting point of the attacca
-        directive may be indicated by either a <att>startid</att>, <att>tstamp</att>,
-        <att>tstamp.ges</att>, or <att>tstamp.real</att> attribute, while the ending point may be
-        recorded by either a <att>dur</att>, <att>dur.ges</att>, <att>endid</att>, or
-        <att>tstamp2</att> attribute. It is a semantic error not to specify a starting point
-        attribute.</p>
+      <p>As a specialized directive, <gi scheme="MEI">attacca</gi> is a control element. That is, it can be linked via its attributes to other events. The starting point of the attacca directive may be indicated by either a <att>startid</att>, <att>tstamp</att>, <att>tstamp.ges</att>, or <att>tstamp.real</att> attribute, while the ending point may be recorded by either a <att>dur</att>, <att>dur.ges</att>, <att>endid</att>, or <att>tstamp2</att> attribute. It is a semantic error not to specify a starting point attribute.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="beam" module="MEI.cmn">
-    <desc xml:lang="en">A container for a series of explicitly beamed events that begins and ends entirely within
-      a measure.</desc>
+    <desc xml:lang="en">A container for a series of explicitly beamed events that begins and ends entirely within a measure.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -1278,27 +1173,15 @@
       </rng:zeroOrMore>
     </content>
     <constraintSpec ident="When_not_copyof_beam_content" scheme="schematron">
-      <constraint>
-        <sch:rule context="mei:beam[not(@copyof or @sameas)]">
-          <sch:assert
-            test="count(descendant::*[local-name()='note' or local-name()='rest' or               local-name()='chord' or local-name()='space']) &gt; 1"
-            >A beam that contains neither a copyof nor sameas attribute must have at least 2 note, rest, chord, or space
-            descendants.</sch:assert>
-        </sch:rule>
-      </constraint>
+      <constraint> <sch:rule context="mei:beam[not(@copyof or @sameas)]"> <sch:assert test="count(descendant::*[local-name()='note' or local-name()='rest' or               local-name()='chord' or local-name()='space']) &gt; 1">A beam that contains neither a copyof nor sameas attribute must have at least 2 note, rest, chord, or space descendants.</sch:assert> </sch:rule> </constraint>
     </constraintSpec>
     <remarks xml:lang="en">
-      <p>For beams that cross the bar line, use the <gi scheme="MEI">beamSpan</gi> element.
-        Secondary beams may be broken explicitly using the <att>breaksec</att> attribute on the
-        notes or chords under the beam. Automated beaming, as opposed to explicitly marked beams,
-        may be indicated for an entire score, part or section by using the <att>beam.group</att> and
-        <att>beam.rests</att> attributes on these elements.</p>
+      <p>For beams that cross the bar line, use the <gi scheme="MEI">beamSpan</gi> element. Secondary beams may be broken explicitly using the <att>breaksec</att> attribute on the notes or chords under the beam. Automated beaming, as opposed to explicitly marked beams, may be indicated for an entire score, part or section by using the <att>beam.group</att> and <att>beam.rests</att> attributes on these elements.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="beamSpan" module="MEI.cmn">
     <gloss xml:lang="en">beam span</gloss>
-    <desc xml:lang="en">Alternative element for explicitly encoding beams, particularly those which
-      extend across bar lines.</desc>
+    <desc xml:lang="en">Alternative element for explicitly encoding beams, particularly those which extend across bar lines.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -1312,21 +1195,10 @@
       <empty/>
     </content>
     <constraintSpec ident="beamspan_start-_and_end-type_attributes_required" scheme="schematron">
-      <constraint>
-        <sch:rule context="mei:beamSpan">
-          <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the
-            attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert>
-          <sch:assert test="@dur or @dur.ges or @endid or @tstamp2">Must have one of the attributes:
-            dur, dur.ges, endid, or tstamp2.</sch:assert>
-        </sch:rule>
-      </constraint>
+      <constraint> <sch:rule context="mei:beamSpan"> <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert> <sch:assert test="@dur or @dur.ges or @endid or @tstamp2">Must have one of the attributes: dur, dur.ges, endid, or tstamp2.</sch:assert> </sch:rule> </constraint>
     </constraintSpec>
     <remarks xml:lang="en">
-      <p>The starting point of the beam may be indicated by either a <att>startid</att>,
-        <att>tstamp</att>, <att>tstamp.ges</att>, or <att>tstamp.real</att> attribute, while the
-        ending point may be recorded by either a <att>dur</att>, <att>dur.ges</att>,
-        <att>endid</att>, or <att>tstamp2</att> attribute. It is a semantic error not to specify one
-        starting and one ending type of attribute.</p>
+      <p>The starting point of the beam may be indicated by either a <att>startid</att>, <att>tstamp</att>, <att>tstamp.ges</att>, or <att>tstamp.real</att> attribute, while the ending point may be recorded by either a <att>dur</att>, <att>dur.ges</att>, <att>endid</att>, or <att>tstamp2</att> attribute. It is a semantic error not to specify one starting and one ending type of attribute.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="beatRpt" module="MEI.cmn">
@@ -1347,15 +1219,11 @@
       <empty/>
     </content>
     <remarks xml:lang="en">
-      <p> <gi scheme="MEI">beatRpt</gi> may also be used in guitar or rhythm parts to indicate where
-        chord changes occur. When these parts require durations longer or shorter than a beat;
-        however, <gi scheme="MEI">note</gi> elements with appropriately-shaped note heads should be
-        employed.</p>
+      <p> <gi scheme="MEI">beatRpt</gi> may also be used in guitar or rhythm parts to indicate where chord changes occur. When these parts require durations longer or shorter than a beat; however, <gi scheme="MEI">note</gi> elements with appropriately-shaped note heads should be employed.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="bend" module="MEI.cmn">
-    <desc xml:lang="en">A variation in pitch (often micro-tonal) upwards or downwards during the course of a
-      note.</desc>
+    <desc xml:lang="en">A variation in pitch (often micro-tonal) upwards or downwards during the course of a note.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -1369,14 +1237,7 @@
       <empty/>
     </content>
     <constraintSpec ident="bend_start-_and_end-type_attributes_required" scheme="schematron">
-      <constraint>
-        <sch:rule context="mei:bend">
-          <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the
-            attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert>
-          <sch:assert test="@dur or @dur.ges or @endid or @tstamp2">Must have one of the attributes:
-            dur, dur.ges, endid, or tstamp2.</sch:assert>
-        </sch:rule>
-      </constraint>
+      <constraint> <sch:rule context="mei:bend"> <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert> <sch:assert test="@dur or @dur.ges or @endid or @tstamp2">Must have one of the attributes: dur, dur.ges, endid, or tstamp2.</sch:assert> </sch:rule> </constraint>
     </constraintSpec>
   </elementSpec>
   <elementSpec ident="bracketSpan" module="MEI.cmn">
@@ -1399,28 +1260,15 @@
       </rng:zeroOrMore>
     </content>
     <constraintSpec ident="bracketSpan_start-_and_end-type_attributes_required" scheme="schematron">
-      <constraint>
-        <sch:rule context="mei:bracketSpan">
-          <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the
-            attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert>
-          <sch:assert test="@dur or @dur.ges or @endid or @tstamp2">Must have one of the attributes:
-            dur, dur.ges, endid, or tstamp2.</sch:assert>
-        </sch:rule>
-      </constraint>
+      <constraint> <sch:rule context="mei:bracketSpan"> <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert> <sch:assert test="@dur or @dur.ges or @endid or @tstamp2">Must have one of the attributes: dur, dur.ges, endid, or tstamp2.</sch:assert> </sch:rule> </constraint>
     </constraintSpec>
     <remarks xml:lang="en">
-      <p>Text that interrupts the bracket used to mark the event group may be captured as the
-        content of <gi scheme="MEI">bracketSpan</gi>. The starting point of the group/bracket may be
-        indicated by either a <att>startid</att>, <att>tstamp</att>, <att>tstamp.ges</att>, or
-        <att>tstamp.real</att> attribute, while the ending point may be recorded by either a
-        <att>dur</att>, <att>dur.ges</att>, <att>endid</att>, or <att>tstamp2</att> attribute. It is
-        a semantic error not to specify one starting and one ending type of attribute.</p>
+      <p>Text that interrupts the bracket used to mark the event group may be captured as the content of <gi scheme="MEI">bracketSpan</gi>. The starting point of the group/bracket may be indicated by either a <att>startid</att>, <att>tstamp</att>, <att>tstamp.ges</att>, or <att>tstamp.real</att> attribute, while the ending point may be recorded by either a <att>dur</att>, <att>dur.ges</att>, <att>endid</att>, or <att>tstamp2</att> attribute. It is a semantic error not to specify one starting and one ending type of attribute.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="breath" module="MEI.cmn">
     <gloss xml:lang="en">breath mark</gloss>
-    <desc xml:lang="en">An indication of a point at which the performer on an instrument requiring
-      breath (including the voice) may breathe.</desc>
+    <desc xml:lang="en">An indication of a point at which the performer on an instrument requiring breath (including the voice) may breathe.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -1434,24 +1282,12 @@
       <empty/>
     </content>
     <constraintSpec ident="breath_start-type_attributes_required" scheme="schematron">
-      <constraint>
-        <sch:rule context="mei:breath">
-          <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the
-            attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert>
-        </sch:rule>
-      </constraint>
+      <constraint> <sch:rule context="mei:breath"> <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert> </sch:rule> </constraint>
     </constraintSpec>
     <remarks xml:lang="en">
-      <p>This element may also indicate a short pause or break for instruments *not* requiring
-        breath. In such cases, it functions as a guide to phrasing. The starting point of the breath
-        mark may be indicated by either a <att>startid</att>, <att>tstamp</att>,
-        <att>tstamp.ges</att>, or <att>tstamp.real</att> attribute. It is a semantic error not to
-        specify a starting point attribute.</p>
-      <p>Since the breath mark does not disrupt the normal tempo of a performance, it has no
-        directly encode-able duration.</p>
-      <p>The default value for <att>place</att> for a breath mark is "above". Unless indicated by
-        other attributes, a breath mark will be rendered as a comma-like symbol above the top line
-        of the staff.</p>
+      <p>This element may also indicate a short pause or break for instruments *not* requiring breath. In such cases, it functions as a guide to phrasing. The starting point of the breath mark may be indicated by either a <att>startid</att>, <att>tstamp</att>, <att>tstamp.ges</att>, or <att>tstamp.real</att> attribute. It is a semantic error not to specify a starting point attribute.</p>
+      <p>Since the breath mark does not disrupt the normal tempo of a performance, it has no directly encode-able duration.</p>
+      <p>The default value for <att>place</att> for a breath mark is "above". Unless indicated by other attributes, a breath mark will be rendered as a comma-like symbol above the top line of the staff.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="bTrem" module="MEI.cmn">
@@ -1474,9 +1310,7 @@
     </content>
   </elementSpec>
   <elementSpec ident="fermata" module="MEI.cmn">
-    <desc xml:lang="en">An indication placed over a note or rest to indicate that it should be held longer than
-      its written value. May also occur over a bar line to indicate the end of a phrase or section.
-      Sometimes called a 'hold' or 'pause'.</desc>
+    <desc xml:lang="en">An indication placed over a note or rest to indicate that it should be held longer than its written value. May also occur over a bar line to indicate the end of a phrase or section. Sometimes called a 'hold' or 'pause'.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -1490,27 +1324,15 @@
       <empty/>
     </content>
     <constraintSpec ident="fermata_start-type_attributes_required" scheme="schematron">
-      <constraint>
-        <sch:rule context="mei:fermata">
-          <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the
-            attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert>
-        </sch:rule>
-      </constraint>
+      <constraint> <sch:rule context="mei:fermata"> <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert> </sch:rule> </constraint>
     </constraintSpec>
     <remarks xml:lang="en">
-      <p>The <att>shape</att> attribute may be used to record whether the fermata is curved, square,
-        or triangular, while <att>form</att> may be used to capture whether the fermata is
-        "upright", <abbr>i.e.</abbr>, has the curve or bracket above the dot, or inverted, <abbr>i.e.</abbr>, has the curve or
-        bracket below the dot. Other visual forms of a fermata may be indicated via the
-        <att>altsym</att> attribute. The starting point of the fermata may be indicated by either a
-        <att>startid</att>, <att>tstamp</att>, <att>tstamp.ges</att>, or <att>tstamp.real</att>
-        attribute. It is a semantic error not to specify a starting point attribute.</p>
+      <p>The <att>shape</att> attribute may be used to record whether the fermata is curved, square, or triangular, while <att>form</att> may be used to capture whether the fermata is "upright", <abbr>i.e.</abbr>, has the curve or bracket above the dot, or inverted, <abbr>i.e.</abbr>, has the curve or bracket below the dot. Other visual forms of a fermata may be indicated via the <att>altsym</att> attribute. The starting point of the fermata may be indicated by either a <att>startid</att>, <att>tstamp</att>, <att>tstamp.ges</att>, or <att>tstamp.real</att> attribute. It is a semantic error not to specify a starting point attribute.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="fTrem" module="MEI.cmn">
     <gloss xml:lang="en">fingered tremolo</gloss>
-    <desc xml:lang="en">A rapid alternation between a pair of notes (or chords or perhaps
-      between a note and a chord) that are (usually) farther apart than a major second.</desc>
+    <desc xml:lang="en">A rapid alternation between a pair of notes (or chords or perhaps between a note and a chord) that are (usually) farther apart than a major second.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -1547,8 +1369,7 @@
   </elementSpec>
   <elementSpec ident="gliss" module="MEI.cmn">
     <gloss xml:lang="en">glissando</gloss>
-    <desc xml:lang="en">A continuous or sliding movement from one pitch to another, usually
-      indicated by a straight or wavy line.</desc>
+    <desc xml:lang="en">A continuous or sliding movement from one pitch to another, usually indicated by a straight or wavy line.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -1567,25 +1388,10 @@
       </rng:zeroOrMore>
     </content>
     <constraintSpec ident="gliss_start-_and_end-type_attributes_required" scheme="schematron">
-      <constraint>
-        <sch:rule context="mei:gliss">
-          <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the
-            attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert>
-          <sch:assert test="@dur or @dur.ges or @endid or @tstamp2">Must have one of the attributes:
-            dur, dur.ges, endid, or tstamp2.</sch:assert>
-        </sch:rule>
-      </constraint>
+      <constraint> <sch:rule context="mei:gliss"> <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert> <sch:assert test="@dur or @dur.ges or @endid or @tstamp2">Must have one of the attributes: dur, dur.ges, endid, or tstamp2.</sch:assert> </sch:rule> </constraint>
     </constraintSpec>
     <remarks xml:lang="en">
-      <p>Commonly also called a 'slide'. The term 'glissando' is frequently used to indicate both
-        the case where distinct intermediate pitches are produced (as on the piano) and the case
-        where they are not (as on the trombone), though the latter is sometimes referred to as
-        'portamento'. The visual appearance of the indicating line may be recorded in the
-        <att>lform</att> and <att>lwidth</att> attributes. The starting point of the glissando may
-        be indicated by either a <att>startid</att>, <att>tstamp</att>, <att>tstamp.ges</att>, or
-        <att>tstamp.real</att> attribute, while the ending point may be recorded by either a
-        <att>dur</att>, <att>dur.ges</att>, <att>endid</att>, or <att>tstamp2</att> attribute. It is
-        a semantic error not to specify one starting and one ending type of attribute.</p>
+      <p>Commonly also called a 'slide'. The term 'glissando' is frequently used to indicate both the case where distinct intermediate pitches are produced (as on the piano) and the case where they are not (as on the trombone), though the latter is sometimes referred to as 'portamento'. The visual appearance of the indicating line may be recorded in the <att>lform</att> and <att>lwidth</att> attributes. The starting point of the glissando may be indicated by either a <att>startid</att>, <att>tstamp</att>, <att>tstamp.ges</att>, or <att>tstamp.real</att> attribute, while the ending point may be recorded by either a <att>dur</att>, <att>dur.ges</att>, <att>endid</att>, or <att>tstamp2</att> attribute. It is a semantic error not to specify one starting and one ending type of attribute.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="graceGrp" module="MEI.cmn">
@@ -1612,27 +1418,14 @@
       </rng:zeroOrMore>
     </content>
     <constraintSpec ident="When_not_copyof_graceGrp_content" scheme="schematron">
-      <constraint>
-        <sch:rule context="mei:graceGrp[not(@copyof)]">
-          <sch:assert
-            test="count(descendant::*[local-name()='note' or local-name()='rest' or               local-name()='chord' or local-name()='space']) &gt; 0"
-            >A graceGrp without a copyof attribute must have at least 1 note, rest, chord, or space
-            descendants.</sch:assert>
-        </sch:rule>
-      </constraint>
+      <constraint> <sch:rule context="mei:graceGrp[not(@copyof)]"> <sch:assert test="count(descendant::*[local-name()='note' or local-name()='rest' or               local-name()='chord' or local-name()='space']) &gt; 0">A graceGrp without a copyof attribute must have at least 1 note, rest, chord, or space descendants.</sch:assert> </sch:rule> </constraint>
     </constraintSpec>
     <constraintSpec ident="When_graced" scheme="schematron">
-      <constraint>
-        <sch:rule context="mei:graceGrp[@grace]">
-          <sch:assert test="not(descendant::mei:*[@grace])">The grace attribute is not allowed on
-            descendants of a graceGrp with a grace attribute.</sch:assert>
-        </sch:rule>
-      </constraint>
+      <constraint> <sch:rule context="mei:graceGrp[@grace]"> <sch:assert test="not(descendant::mei:*[@grace])">The grace attribute is not allowed on descendants of a graceGrp with a grace attribute.</sch:assert> </sch:rule> </constraint>
     </constraintSpec>
   </elementSpec>
   <elementSpec ident="hairpin" module="MEI.cmn">
-    <desc xml:lang="en">Indicates continuous dynamics expressed on the score as wedge-shaped graphics, <abbr>e.g.</abbr>, &lt;
-      and &gt;.</desc>
+    <desc xml:lang="en">Indicates continuous dynamics expressed on the score as wedge-shaped graphics, <abbr>e.g.</abbr>, &lt; and &gt;.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -1646,26 +1439,10 @@
       <empty/>
     </content>
     <constraintSpec ident="hairpin_start-_and_end-type_attributes_required" scheme="schematron">
-      <constraint>
-        <sch:rule context="mei:hairpin">
-          <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the
-            attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert>
-          <sch:assert test="@dur or @dur.ges or @endid or @tstamp2">Must have one of the attributes:
-            dur, dur.ges, endid, or tstamp2.</sch:assert>
-        </sch:rule>
-      </constraint>
+      <constraint> <sch:rule context="mei:hairpin"> <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert> <sch:assert test="@dur or @dur.ges or @endid or @tstamp2">Must have one of the attributes: dur, dur.ges, endid, or tstamp2.</sch:assert> </sch:rule> </constraint>
     </constraintSpec>
     <remarks xml:lang="en">
-      <p>The <gi scheme="MEI">hairpin</gi> element is used for <emph>graphical</emph>, <abbr>i.e.</abbr>,
-        crescendo and diminuendo, dynamic markings. For instantaneous or continuous
-        <emph>textual</emph> dynamics, such as 'p', 'mf', or 'cres. poco a poco', the <gi
-        scheme="MEI">dynam</gi> element should be used. The starting point of the hairpin marking
-        may be indicated by either a <att>startid</att>, <att>tstamp</att>, <att>tstamp.ges</att>,
-        or <att>tstamp.real</att> attribute, while the ending point may be recorded by either a
-        <att>dur</att>, <att>dur.ges</att>, <att>endid</att>, or <att>tstamp2</att> attribute. It is
-        a semantic error not to specify one starting and one ending type of attribute. MIDI values
-        associated with the graphical dynamic sign may be recorded in the <att>val</att> and
-        <att>val2</att> attributes.</p>
+      <p>The <gi scheme="MEI">hairpin</gi> element is used for <emph>graphical</emph>, <abbr>i.e.</abbr>, crescendo and diminuendo, dynamic markings. For instantaneous or continuous <emph>textual</emph> dynamics, such as 'p', 'mf', or 'cres. poco a poco', the <gi scheme="MEI">dynam</gi> element should be used. The starting point of the hairpin marking may be indicated by either a <att>startid</att>, <att>tstamp</att>, <att>tstamp.ges</att>, or <att>tstamp.real</att> attribute, while the ending point may be recorded by either a <att>dur</att>, <att>dur.ges</att>, <att>endid</att>, or <att>tstamp2</att> attribute. It is a semantic error not to specify one starting and one ending type of attribute. MIDI values associated with the graphical dynamic sign may be recorded in the <att>val</att> and <att>val2</att> attributes.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="halfmRpt" module="MEI.cmn">
@@ -1700,17 +1477,10 @@
       <empty/>
     </content>
     <constraintSpec ident="harpPedal_start-type_attributes_required" scheme="schematron">
-      <constraint>
-        <sch:rule context="mei:harpPedal">
-          <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the
-            attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert>
-        </sch:rule>
-      </constraint>
+      <constraint> <sch:rule context="mei:harpPedal"> <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert> </sch:rule> </constraint>
     </constraintSpec>
     <remarks xml:lang="en">
-      <p>The starting point of the harp pedal diagram may be indicated by either a
-        <att>tstamp</att>, <att>tstamp.ges</att>, <att>tstamp.real</att> or <att>startid</att>
-        attribute. It is a semantic error not to specify a starting point attribute.</p>
+      <p>The starting point of the harp pedal diagram may be indicated by either a <att>tstamp</att>, <att>tstamp.ges</att>, <att>tstamp.real</att> or <att>startid</att> attribute. It is a semantic error not to specify a starting point attribute.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="lv" module="MEI.cmn">
@@ -1731,34 +1501,17 @@
       </rng:zeroOrMore>
     </content>
     <constraintSpec ident="lv_start-_and_end-type_attributes_required" scheme="schematron">
-      <constraint>
-        <sch:rule context="mei:lv">
-          <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the
-            attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert>
-        </sch:rule>
-      </constraint>
+      <constraint> <sch:rule context="mei:lv"> <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert> </sch:rule> </constraint>
     </constraintSpec>
     <constraintSpec ident="lv_containing_curve" scheme="schematron">
-      <constraint>
-        <sch:rule
-          context="mei:lv[mei:curve[@bezier or @bulge or @curvedir or @lform or @lwidth or @ho or @startho or @endho or @to or @startto or @endto or @vo or @startvo or              @endvo or @x or @y or @x2 or @y2]]">
-          <sch:assert
-            test="not(@bezier or @bulge or @curvedir or @lform or @lwidth or @ho or @startho or @endho or @to or @startto or @endto or @vo or @startvo or @endvo or @x or @y or @x2 or @y2)"
-            role="warning">The visual attributes of the lv element (@bezier, @bulge, @curvedir,
-            @lform, @lwidth, @ho, @startho, @endho, @to, @startto, @endto, @vo, @startvo, @endvo,
-            @x, @y, @x2, and @y2) will be overridden by visual attributes of the contained curve
-            elements.</sch:assert>
-        </sch:rule>
-      </constraint>
+      <constraint> <sch:rule context="mei:lv[mei:curve[@bezier or @bulge or @curvedir or @lform or @lwidth or @ho or @startho or @endho or @to or @startto or @endto or @vo or @startvo or              @endvo or @x or @y or @x2 or @y2]]"> <sch:assert test="not(@bezier or @bulge or @curvedir or @lform or @lwidth or @ho or @startho or @endho or @to or @startto or @endto or @vo or @startvo or @endvo or @x or @y or @x2 or @y2)" role="warning">The visual attributes of the lv element (@bezier, @bulge, @curvedir, @lform, @lwidth, @ho, @startho, @endho, @to, @startto, @endto, @vo, @startvo, @endvo, @x, @y, @x2, and @y2) will be overridden by visual attributes of the contained curve elements.</sch:assert> </sch:rule> </constraint>
     </constraintSpec>
     <remarks xml:lang="en">
-      <p>The lv element captures the graphical, "tie-like" symbol. Any associated text, such as
-        "l.v.", must be captured using a <gi scheme="MEI">dir</gi> element.</p>
+      <p>The lv element captures the graphical, "tie-like" symbol. Any associated text, such as "l.v.", must be captured using a <gi scheme="MEI">dir</gi> element.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="measure" module="MEI.cmn">
-    <desc xml:lang="en">Unit of musical time consisting of a fixed number of note values of a given type, as
-      determined by the prevailing meter, and delimited in musical notation by bar lines.</desc>
+    <desc xml:lang="en">Unit of musical time consisting of a fixed number of note values of a given type, as determined by the prevailing meter, and delimited in musical notation by bar lines.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -1790,11 +1543,7 @@
       </rng:zeroOrMore>
     </content>
     <remarks xml:lang="en">
-      <p>In MEI, the <gi scheme="MEI">measure</gi> element is a grouping mechanism for events and
-        control events. Pointing attributes make it possible to connect this element to other
-        internal or external entities, such as media objects or annotations. The <att>width</att>
-        attribute may be used to capture the width of the measure for interchange with music
-        printing systems that utilize this information for printing.</p>
+      <p>In MEI, the <gi scheme="MEI">measure</gi> element is a grouping mechanism for events and control events. Pointing attributes make it possible to connect this element to other internal or external entities, such as media objects or annotations. The <att>width</att> attribute may be used to capture the width of the measure for interchange with music printing systems that utilize this information for printing.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="meterSig" module="MEI.cmn">
@@ -1834,10 +1583,7 @@
   </elementSpec>
   <elementSpec ident="mNum" module="MEI.cmn">
     <gloss xml:lang="en">measure number</gloss>
-    <desc xml:lang="en">Designation, name, or label for a measure, often but not always
-      consisting of digits. Use this element when the <att>n</att> attribute on <gi scheme="MEI"
-      >measure</gi> does not adequately capture the appearance or placement of the measure
-      number/label.</desc>
+    <desc xml:lang="en">Designation, name, or label for a measure, often but not always consisting of digits. Use this element when the <att>n</att> attribute on <gi scheme="MEI">measure</gi> does not adequately capture the appearance or placement of the measure number/label.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -1876,9 +1622,7 @@
       <empty/>
     </content>
     <remarks xml:lang="en">
-      <p>Automatically-generated numbering of consecutive measures of rest may be controlled via the
-        <att>multi.number</att> attribute on the <gi scheme="MEI">scoreDef</gi> or <gi scheme="MEI"
-        >staffDef</gi> elements.</p>
+      <p>Automatically-generated numbering of consecutive measures of rest may be controlled via the <att>multi.number</att> attribute on the <gi scheme="MEI">scoreDef</gi> or <gi scheme="MEI">staffDef</gi> elements.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="mRpt" module="MEI.cmn">
@@ -1897,15 +1641,12 @@
       <empty/>
     </content>
     <remarks xml:lang="en">
-      <p>The automated numbering of consecutive measures of rest may be controlled via the
-        <att>multi.number</att> attribute on the <gi scheme="MEI">scoreDef</gi> or <gi scheme="MEI"
-        >staffDef</gi> elements.</p>
+      <p>The automated numbering of consecutive measures of rest may be controlled via the <att>multi.number</att> attribute on the <gi scheme="MEI">scoreDef</gi> or <gi scheme="MEI">staffDef</gi> elements.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="mRpt2" module="MEI.cmn">
     <gloss xml:lang="en">2-measure repeat</gloss>
-    <desc xml:lang="en">An indication that the previous two measures should be
-      repeated.</desc>
+    <desc xml:lang="en">An indication that the previous two measures should be repeated.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -1935,15 +1676,12 @@
       <empty/>
     </content>
     <remarks xml:lang="en">
-      <p>The automated numbering of consecutive measures of space may be controlled via the
-        <att>multi.number</att> attribute on the <gi scheme="MEI">scoreDef</gi> or <gi scheme="MEI"
-        >staffDef</gi> elements.</p>
+      <p>The automated numbering of consecutive measures of space may be controlled via the <att>multi.number</att> attribute on the <gi scheme="MEI">scoreDef</gi> or <gi scheme="MEI">staffDef</gi> elements.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="multiRest" module="MEI.cmn">
     <gloss xml:lang="en">multimeasure rest</gloss>
-    <desc xml:lang="en">Multiple full measure rests compressed into a single bar, 
-      frequently found in performer parts.</desc>
+    <desc xml:lang="en">Multiple full measure rests compressed into a single bar, frequently found in performer parts.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -1975,15 +1713,11 @@
       <empty/>
     </content>
     <remarks xml:lang="en">
-      <p>In modern publishing practice, repeats of more than two measures should be written out
-        using repeat signs. This element, however, is provided for handling non-standard practices
-        often found in manuscript. The <att>num</att> attribute records the number of measures to be
-        repeated.</p>
+      <p>In modern publishing practice, repeats of more than two measures should be written out using repeat signs. This element, however, is provided for handling non-standard practices often found in manuscript. The <att>num</att> attribute records the number of measures to be repeated.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="octave" module="MEI.cmn">
-    <desc xml:lang="en">An indication that a passage should be performed one or more octaves above or below its
-      written pitch.</desc>
+    <desc xml:lang="en">An indication that a passage should be performed one or more octaves above or below its written pitch.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -2002,25 +1736,10 @@
       </rng:zeroOrMore>
     </content>
     <constraintSpec ident="octave_start-_and_end-type_attributes_required" scheme="schematron">
-      <constraint>
-        <sch:rule context="mei:octave">
-          <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the
-            attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert>
-          <sch:assert test="@dur or @dur.ges or @endid or @tstamp2">Must have one of the attributes:
-            dur, dur.ges, endid, or tstamp2.</sch:assert>
-        </sch:rule>
-      </constraint>
+      <constraint> <sch:rule context="mei:octave"> <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert> <sch:assert test="@dur or @dur.ges or @endid or @tstamp2">Must have one of the attributes: dur, dur.ges, endid, or tstamp2.</sch:assert> </sch:rule> </constraint>
     </constraintSpec>
     <remarks xml:lang="en">
-      <p>The <att>dis</att> and <att>dis.place</att> attributes record the amount and direction of
-        displacement, respectively. The <att>lform</att> and <att>lwidth</att> attributes capture
-        the appearance of the continuation line associated with the octave displacement. The
-        starting point of the octave displacement may be indicated by either a <att>startid</att>,
-        <att>tstamp</att>, <att>tstamp.ges</att>, or <att>tstamp.real</att> attribute, while the
-        ending point may be recorded by either a <att>dur</att>, <att>dur.ges</att>,
-        <att>endid</att>, or <att>tstamp2</att> attribute. It is a semantic error not to specify one
-        starting and one ending type of attribute. Also, note that the <att>dur</att> attribute is
-        not required because the octave displacement can be visually instantaneous.</p>
+      <p>The <att>dis</att> and <att>dis.place</att> attributes record the amount and direction of displacement, respectively. The <att>lform</att> and <att>lwidth</att> attributes capture the appearance of the continuation line associated with the octave displacement. The starting point of the octave displacement may be indicated by either a <att>startid</att>, <att>tstamp</att>, <att>tstamp.ges</att>, or <att>tstamp.real</att> attribute, while the ending point may be recorded by either a <att>dur</att>, <att>dur.ges</att>, <att>endid</att>, or <att>tstamp2</att> attribute. It is a semantic error not to specify one starting and one ending type of attribute. Also, note that the <att>dur</att> attribute is not required because the octave displacement can be visually instantaneous.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="oLayer" module="MEI.cmn">
@@ -2055,8 +1774,7 @@
     </content>
   </elementSpec>
   <elementSpec ident="ossia" module="MEI.cmn">
-    <desc xml:lang="en">Captures original notation and a differently notated version <hi rend="bold">*present in
-      the source being transcribed*</hi>.</desc>
+    <desc xml:lang="en">Captures original notation and a differently notated version <hi rend="bold">*present in the source being transcribed*</hi>.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -2088,31 +1806,16 @@
     </content>
     <constraintSpec ident="Check_ossia" scheme="schematron">
       <constraint>
-        <sch:pattern>
-          <sch:rule context="mei:measure/mei:ossia">
-            <sch:assert test="count(mei:*) = count(mei:staff)+count(mei:oStaff)">In a measure, ossia
-              may only contain staff and oStaff elements.</sch:assert>
-          </sch:rule>
-          <sch:rule context="mei:staff/mei:ossia">
-            <sch:assert test="count(mei:*) = count(mei:layer)+count(mei:oLayer)">In a staff, ossia
-              may only contain layer and oLayer elements.</sch:assert>
-          </sch:rule>
-        </sch:pattern>
+        <sch:pattern> <sch:rule context="mei:measure/mei:ossia"> <sch:assert test="count(mei:*) = count(mei:staff)+count(mei:oStaff)">In a measure, ossia may only contain staff and oStaff elements.</sch:assert> </sch:rule> <sch:rule context="mei:staff/mei:ossia"> <sch:assert test="count(mei:*) = count(mei:layer)+count(mei:oLayer)">In a staff, ossia may only contain layer and oLayer elements.</sch:assert> </sch:rule> </sch:pattern>
       </constraint>
     </constraintSpec>
     <remarks xml:lang="en">
-      <p>The alternative material in an ossia often provides a simpler, easier-to-perform option,
-        while at other times the alternate material provides indications of performance practice,
-        such as ornamentation. Often an ossia is rendered above the main staff on a reduced-size
-        staff. Sometimes the alternate material occurs on the same staff as the primary text, but in
-        a separate layer. In this case, the alternative material is often rendered in small-sized
-        notation.</p>
+      <p>The alternative material in an ossia often provides a simpler, easier-to-perform option, while at other times the alternate material provides indications of performance practice, such as ornamentation. Often an ossia is rendered above the main staff on a reduced-size staff. Sometimes the alternate material occurs on the same staff as the primary text, but in a separate layer. In this case, the alternative material is often rendered in small-sized notation.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="oStaff" module="MEI.cmn">
     <gloss xml:lang="en">ossia staff</gloss>
-    <desc xml:lang="en">A staff that holds an alternative passage which may be played instead of
-      the original material.</desc>
+    <desc xml:lang="en">A staff that holds an alternative passage which may be played instead of the original material.</desc>
     <classes>
       <memberOf key="att.basic"/>
       <memberOf key="att.facsimile"/>
@@ -2158,23 +1861,15 @@
       <empty/>
     </content>
     <constraintSpec ident="pedal_start-type_attributes_required" scheme="schematron">
-      <constraint>
-        <sch:rule context="mei:pedal">
-          <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the
-            attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert>
-        </sch:rule>
-      </constraint>
+      <constraint> <sch:rule context="mei:pedal"> <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert> </sch:rule> </constraint>
     </constraintSpec>
     <remarks xml:lang="en">
-      <p>The starting point of the pedal mark may be indicated by either a <att>startid</att>,
-        <att>tstamp</att>, <att>tstamp.ges</att>, or <att>tstamp.real</att> attribute. It is a
-        semantic error not to specify one of these attributes.</p>
+      <p>The starting point of the pedal mark may be indicated by either a <att>startid</att>, <att>tstamp</att>, <att>tstamp.ges</att>, or <att>tstamp.real</att> attribute. It is a semantic error not to specify one of these attributes.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="reh" module="MEI.cmn">
     <gloss xml:lang="en">rehearsal mark</gloss>
-    <desc xml:lang="en">In an orchestral score and its corresponding parts, a mark indicating a
-      convenient point from which to resume rehearsal after a break.</desc>
+    <desc xml:lang="en">In an orchestral score and its corresponding parts, a mark indicating a convenient point from which to resume rehearsal after a break.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -2195,16 +1890,12 @@
       </rng:zeroOrMore>
     </content>
     <remarks xml:lang="en">
-      <p>It may also be called a "rehearsal figure", or when numbers are used instead of letters, a
-        "rehearsal number". See Read, p. 443. <gi scheme="MEI">reh</gi> uses a subset of
-        model.textPhraseLike.limited.</p>
+      <p>It may also be called a "rehearsal figure", or when numbers are used instead of letters, a "rehearsal number". See Read, p. 443. <gi scheme="MEI">reh</gi> uses a subset of model.textPhraseLike.limited.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="repeatMark" module="MEI.cmn">
     <gloss xml:lang="en">repetition mark</gloss>
-    <desc xml:lang="en">
-      An instruction expressed as a combination of text and symbols – segno and coda – typically above, 
-      below, or between staves, but not on the staff.</desc>
+    <desc xml:lang="en"> An instruction expressed as a combination of text and symbols – segno and coda – typically above, below, or between staves, but not on the staff.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -2227,25 +1918,13 @@
       </rng:zeroOrMore>
     </content>
     <constraintSpec ident="repeatMark_start-type_attributes_required" scheme="isoschematron">
-      <constraint>
-        <sch:rule context="mei:repeatMark">
-          <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the
-            attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert>
-        </sch:rule>
-      </constraint>
+      <constraint> <sch:rule context="mei:repeatMark"> <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert> </sch:rule> </constraint>
     </constraintSpec>
     <constraintSpec ident="repeatMark_with_glyph_has_to_be_empty" scheme="isoschematron">
-      <constraint>
-        <sch:rule context="mei:repeatMark[@glyph.num or @glyph.name]">
-          <sch:assert test="not(element()) and not(text())">When @glyph.name or @glyph.num is present, repeatMark must not have content.</sch:assert>
-        </sch:rule>
-      </constraint>
+      <constraint> <sch:rule context="mei:repeatMark[@glyph.num or @glyph.name]"> <sch:assert test="not(element()) and not(text())">When @glyph.name or @glyph.num is present, repeatMark must not have content.</sch:assert> </sch:rule> </constraint>
     </constraintSpec>
     <remarks xml:lang="en">
-      <p>When only <att>func</att> is provided to describe the function of the repeat mark (<abbr>i.e.</abbr>, without glyph information and no textual content), then a renderer
-        can rely on it to display the appropriate symbol. When textual content is provided, it will take precedence over the symbol implied by the function. Generic repeat marks where
-        no function can be determined, then generic <gi scheme="MEI">dir</gi> elements should be used.
-      </p>
+      <p>When only <att>func</att> is provided to describe the function of the repeat mark (<abbr>i.e.</abbr>, without glyph information and no textual content), then a renderer can rely on it to display the appropriate symbol. When textual content is provided, it will take precedence over the symbol implied by the function. Generic repeat marks where no function can be determined, then generic <gi scheme="MEI">dir</gi> elements should be used. </p>
     </remarks>
   </elementSpec>
   <elementSpec ident="slur" module="MEI.cmn">
@@ -2265,50 +1944,18 @@
       </rng:zeroOrMore>
     </content>
     <constraintSpec ident="slur_start-_and_end-type_attributes_required" scheme="schematron">
-      <constraint>
-        <sch:rule context="mei:slur">
-          <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the
-            attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert>
-          <sch:assert test="@dur or @dur.ges or @endid or @tstamp2">Must have one of the attributes:
-            dur, dur.ges, endid, or tstamp2.</sch:assert>
-        </sch:rule>
-      </constraint>
+      <constraint> <sch:rule context="mei:slur"> <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert> <sch:assert test="@dur or @dur.ges or @endid or @tstamp2">Must have one of the attributes: dur, dur.ges, endid, or tstamp2.</sch:assert> </sch:rule> </constraint>
     </constraintSpec>
     <constraintSpec ident="slur_containing_curve" scheme="schematron">
-      <constraint>
-        <sch:rule
-          context="mei:slur[mei:curve[@bezier or @bulge or @curvedir or @lform or @lwidth or @ho or @startho or @endho or @to or @startto or @endto or @vo or @startvo or @endvo or @x or @y or @x2 or @y2]]">
-          <sch:assert
-            test="not(@bezier or @bulge or @curvedir or @lform or @lwidth or @ho or @startho or @endho or @to or @startto or @endto or @vo or @startvo or @endvo or @x or @y or @x2 or @y2)"
-            role="warning">The visual attributes of the slur (@bezier, @bulge, @curvedir, @lform,
-            @lwidth, @ho, @startho, @endho, @to, @startto, @endto, @vo, @startvo, @endvo, @x, @y,
-            @x2, and @y2) will be overridden by visual attributes of the contained curve
-            elements.</sch:assert>
-        </sch:rule>
-      </constraint>
+      <constraint> <sch:rule context="mei:slur[mei:curve[@bezier or @bulge or @curvedir or @lform or @lwidth or @ho or @startho or @endho or @to or @startto or @endto or @vo or @startvo or @endvo or @x or @y or @x2 or @y2]]"> <sch:assert test="not(@bezier or @bulge or @curvedir or @lform or @lwidth or @ho or @startho or @endho or @to or @startto or @endto or @vo or @startvo or @endvo or @x or @y or @x2 or @y2)" role="warning">The visual attributes of the slur (@bezier, @bulge, @curvedir, @lform, @lwidth, @ho, @startho, @endho, @to, @startto, @endto, @vo, @startvo, @endvo, @x, @y, @x2, and @y2) will be overridden by visual attributes of the contained curve elements.</sch:assert> </sch:rule> </constraint>
     </constraintSpec>
     <remarks xml:lang="en">
-      <p>Historically, the term "slur" indicated two notes performed legato, while the term "phrase"
-        was used for a "unified melodic idea". Nowadays, however, "slur" often has the same meaning
-        as "phrase" (See Read, p. 265-266), since the visual rendition of the two concepts is the
-        same. MEI provides two distinct elements so that those users wishing to maintain a
-        distinction for historical reasons may do so. If the user does not want to maintain the
-        distinction, then the more generic <gi scheme="MEI">slur</gi> element should be employed.
-        The starting point of the phrase/slur may be indicated by either a <att>startid</att>,
-        <att>tstamp</att>, <att>tstamp.ges</att>, or <att>tstamp.real</att> attribute, while the
-        ending point may be recorded by either a <att>dur</att>, <att>dur.ges</att>,
-        <att>endid</att>, or <att>tstamp2</att> attribute. It is a semantic error not to specify one
-        starting and one ending type of attribute. Either <att>place</att>, <att>bulge</att>, or
-        <att>bezier</att> attributes may be used to record the curvature of the phrase/slur. The <gi
-        scheme="MEI">slur</gi> and <gi scheme="MEI">tie</gi> elements may be used instead of the
-        slur.* and tie.* attributes provided on <gi scheme="MEI">chord</gi> and <gi scheme="MEI"
-        >note</gi> elements when 1) they are required by software, or 2) multiple, alternative slurs
-        are needed.</p>
+      <p>Historically, the term "slur" indicated two notes performed legato, while the term "phrase" was used for a "unified melodic idea". Nowadays, however, "slur" often has the same meaning as "phrase" (See Read, p. 265-266), since the visual rendition of the two concepts is the same. MEI provides two distinct elements so that those users wishing to maintain a distinction for historical reasons may do so. If the user does not want to maintain the distinction, then the more generic <gi scheme="MEI">slur</gi> element should be employed. The starting point of the phrase/slur may be indicated by either a <att>startid</att>, <att>tstamp</att>, <att>tstamp.ges</att>, or <att>tstamp.real</att> attribute, while the ending point may be recorded by either a <att>dur</att>, <att>dur.ges</att>, <att>endid</att>, or <att>tstamp2</att> attribute. It is a semantic error not to specify one starting and one ending type of attribute. Either <att>place</att>, <att>bulge</att>, or <att>bezier</att>
+        attributes may be used to record the curvature of the phrase/slur. The <gi scheme="MEI">slur</gi> and <gi scheme="MEI">tie</gi> elements may be used instead of the slur.* and tie.* attributes provided on <gi scheme="MEI">chord</gi> and <gi scheme="MEI">note</gi> elements when 1) they are required by software, or 2) multiple, alternative slurs are needed.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="tie" module="MEI.cmn">
-    <desc xml:lang="en">An indication that two notes of the same pitch form a single note with their combined
-      rhythmic values.</desc>
+    <desc xml:lang="en">An indication that two notes of the same pitch form a single note with their combined rhythmic values.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -2324,36 +1971,17 @@
       </rng:zeroOrMore>
     </content>
     <constraintSpec ident="tie_start-_and_end-type_attributes_required" scheme="schematron">
-      <constraint>
-        <sch:rule context="mei:tie">
-          <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the
-            attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert>
-          <sch:assert test="@dur or @dur.ges or @endid or @tstamp2">Must have one of the attributes:
-            dur, dur.ges, endid, or tstamp2.</sch:assert>
-        </sch:rule>
-      </constraint>
+      <constraint> <sch:rule context="mei:tie"> <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert> <sch:assert test="@dur or @dur.ges or @endid or @tstamp2">Must have one of the attributes: dur, dur.ges, endid, or tstamp2.</sch:assert> </sch:rule> </constraint>
     </constraintSpec>
     <constraintSpec ident="tie_containing_curve" scheme="schematron">
-      <constraint>
-        <sch:rule
-          context="mei:tie[mei:curve[@bezier or @bulge or @curvedir or @lform or @lwidth or @ho or @startho or @endho or @to or @startto or @endto or @vo or @startvo or @endvo or @x or @y or @x2 or @y2]]">
-          <sch:assert
-            test="not(@bezier or @bulge or @curvedir or @lform or @lwidth or @ho or @startho or @endho or @to or @startto or @endto or @vo or @startvo or @endvo or @x or @y or @x2 or @y2)"
-            role="warning">The visual attributes of the tie (@bezier, @bulge, @curvedir, @lform,
-            @lwidth, @ho, @startho, @endho, @to, @startto, @endto, @vo, @startvo, @endvo, @x, @y,
-            @x2, and @y2) will be overridden by visual attributes of the contained curve
-            elements.</sch:assert>
-        </sch:rule>
-      </constraint>
+      <constraint> <sch:rule context="mei:tie[mei:curve[@bezier or @bulge or @curvedir or @lform or @lwidth or @ho or @startho or @endho or @to or @startto or @endto or @vo or @startvo or @endvo or @x or @y or @x2 or @y2]]"> <sch:assert test="not(@bezier or @bulge or @curvedir or @lform or @lwidth or @ho or @startho or @endho or @to or @startto or @endto or @vo or @startvo or @endvo or @x or @y or @x2 or @y2)" role="warning">The visual attributes of the tie (@bezier, @bulge, @curvedir, @lform, @lwidth, @ho, @startho, @endho, @to, @startto, @endto, @vo, @startvo, @endvo, @x, @y, @x2, and @y2) will be overridden by visual attributes of the contained curve elements.</sch:assert> </sch:rule> </constraint>
     </constraintSpec>
     <remarks xml:lang="en">
-      <p>Most often, a tie is rendered as a curved line connecting the two notes. See Read, p.
-        110-111, 122.</p>
+      <p>Most often, a tie is rendered as a curved line connecting the two notes. See Read, p. 110-111, 122.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="tuplet" module="MEI.cmn">
-    <desc xml:lang="en">A group of notes with "irregular" (sometimes called "irrational") rhythmic values, for
-      example, three notes in the time normally occupied by two or nine in the time of five.</desc>
+    <desc xml:lang="en">A group of notes with "irregular" (sometimes called "irrational") rhythmic values, for example, three notes in the time normally occupied by two or nine in the time of five.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -2375,24 +2003,13 @@
       </rng:zeroOrMore>
     </content>
     <remarks xml:lang="en">
-      <p>The <gi scheme="MEI">beam</gi> sub-element is allowed so that custom beaming may be
-        indicated, <abbr>e.g.</abbr>, a septuplet may be divided into a group of three plus a group of four
-        notes. See Read, p. 187-215. The <gi scheme="MEI">tuplet</gi> element may also used for
-        bowed tremolo (Read, p. 394) and double, triple, or flutter tonguing (Read, p. 348-349);
-        that is, for repetition of the same pitch. In the case of irrational durations, such as such
-        as two quarter notes in the time of five 8th notes in a measure of 5/8 time, decimal values
-        may be used in the <att>dur.ges</att> attribute. For example, the <att>dur.ges</att>
-        attribute would take the value <val>2.5</val> if the <att>midi.div</att> attribute’s value was <val>1</val>.
-        The <att>num</att> and <att>numbase</att> attributes may be used for explicit labelling of a
-        tuplet, such as, '3' with an 8th-note triplet, '3:2' over a quarter-note triplet, etc. The
-        rendering of the ratio, however, is dependent on the <att>num.format</att> attribute found
-        in the att.vis.tuplet attribute class.</p>
+      <p>The <gi scheme="MEI">beam</gi> sub-element is allowed so that custom beaming may be indicated, <abbr>e.g.</abbr>, a septuplet may be divided into a group of three plus a group of four notes. See Read, p. 187-215. The <gi scheme="MEI">tuplet</gi> element may also used for bowed tremolo (Read, p. 394) and double, triple, or flutter tonguing (Read, p. 348-349); that is, for repetition of the same pitch. In the case of irrational durations, such as such as two quarter notes in the time of five 8th notes in a measure of 5/8 time, decimal values may be used in the <att>dur.ges</att> attribute. For example, the <att>dur.ges</att> attribute would take the value <val>2.5</val> if the <att>midi.div</att> attribute’s value was <val>1</val>. The <att>num</att> and <att>numbase</att> attributes may be used for explicit labelling of a tuplet, such as, '3' with an 8th-note triplet, '3:2' over a quarter-note triplet, etc. The rendering of the ratio, however, is dependent on the
+        <att>num.format</att> attribute found in the att.vis.tuplet attribute class.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="tupletSpan" module="MEI.cmn">
     <gloss xml:lang="en">tuplet span</gloss>
-    <desc xml:lang="en">Alternative element for encoding tuplets, especially useful for tuplets
-      that extend across bar lines.</desc>
+    <desc xml:lang="en">Alternative element for encoding tuplets, especially useful for tuplets that extend across bar lines.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -2405,23 +2022,11 @@
     <content>
       <empty/>
     </content>
-    <constraintSpec ident="tupletSpan_start-_and_end-type_attributes_required"
-      scheme="schematron">
-      <constraint>
-        <sch:rule context="mei:tupletSpan">
-          <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the
-            attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert>
-          <sch:assert test="@dur or @dur.ges or @endid or @tstamp2">Must have one of the attributes:
-            dur, dur.ges, endid, or tstamp2.</sch:assert>
-        </sch:rule>
-      </constraint>
+    <constraintSpec ident="tupletSpan_start-_and_end-type_attributes_required" scheme="schematron">
+      <constraint> <sch:rule context="mei:tupletSpan"> <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real">Must have one of the attributes: startid, tstamp, tstamp.ges or tstamp.real.</sch:assert> <sch:assert test="@dur or @dur.ges or @endid or @tstamp2">Must have one of the attributes: dur, dur.ges, endid, or tstamp2.</sch:assert> </sch:rule> </constraint>
     </constraintSpec>
     <remarks xml:lang="en">
-      <p>The starting point of the tuplet may be indicated by either a <att>startid</att>,
-        <att>tstamp</att>, <att>tstamp.ges</att>, or <att>tstamp.real</att> attribute, while the
-        ending point may be recorded by either a <att>dur</att>, <att>dur.ges</att>,
-        <att>endid</att>, or <att>tstamp2</att> attribute. It is a semantic error not to specify one
-        starting and one ending type of attribute.</p>
+      <p>The starting point of the tuplet may be indicated by either a <att>startid</att>, <att>tstamp</att>, <att>tstamp.ges</att>, or <att>tstamp.real</att> attribute, while the ending point may be recorded by either a <att>dur</att>, <att>dur.ges</att>, <att>endid</att>, or <att>tstamp2</att> attribute. It is a semantic error not to specify one starting and one ending type of attribute.</p>
     </remarks>
   </elementSpec>
 </specGrp>

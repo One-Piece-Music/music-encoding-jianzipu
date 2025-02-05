@@ -18,9 +18,7 @@
   CONTACT: info@music-encoding.org
 -->
 <?xml-model href="../validation/mei_odds.rng" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
-<?xml-model href="../validation/mei_odds.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
-<specGrp xmlns="http://www.tei-c.org/ns/1.0" xmlns:rng="http://relaxng.org/ns/structure/1.0"
-  xmlns:sch="http://purl.oclc.org/dsdl/schematron" xml:id="module.MEI.usersymbols">
+<?xml-model href="../validation/mei_odds.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?><specGrp xmlns="http://www.tei-c.org/ns/1.0" xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xml:id="module.MEI.usersymbols">
   <moduleSpec ident="MEI.usersymbols">
     <desc xml:lang="en">User-defined symbols component declarations.</desc>
   </moduleSpec>
@@ -28,25 +26,12 @@
     <desc xml:lang="en">Attributes supplying pointers to user-defined symbols.</desc>
     <attList>
       <attDef ident="altsym" usage="opt">
-        <desc xml:lang="en">Provides a way of pointing to a user-defined symbol. It must contain a reference to an
-          ID of a <gi scheme="MEI">symbolDef</gi> element elsewhere in the document.</desc>
+        <desc xml:lang="en">Provides a way of pointing to a user-defined symbol. It must contain a reference to an ID of a <gi scheme="MEI">symbolDef</gi> element elsewhere in the document.</desc>
         <datatype>
           <rng:ref name="data.URI"/>
         </datatype>
         <constraintSpec ident="check_altsymTarget" scheme="schematron">
-          <constraint>
-            <sch:rule context="@altsym">
-              <sch:assert role="warning" test="not(normalize-space(.) eq '')">@altsym attribute
-                should have content.</sch:assert>
-              <sch:assert role="warning"
-                test="every $i in tokenize(., '\s+') satisfies substring($i,2)=//mei:symbolDef/@xml:id"
-                >The value in @altsym should correspond to the @xml:id attribute of a symbolDef
-                element.</sch:assert>
-              <sch:assert test="not(substring(., 2) eq ancestor::mei:symbolDef/@xml:id)">The value
-                in @altsym must not correspond to the @xml:id attribute of a symbolDef
-                ancestor.</sch:assert>
-            </sch:rule>
-          </constraint>
+          <constraint> <sch:rule context="@altsym"> <sch:assert role="warning" test="not(normalize-space(.) eq '')">@altsym attribute should have content.</sch:assert> <sch:assert role="warning" test="every $i in tokenize(., '\s+') satisfies substring($i,2)=//mei:symbolDef/@xml:id">The value in @altsym should correspond to the @xml:id attribute of a symbolDef element.</sch:assert> <sch:assert test="not(substring(., 2) eq ancestor::mei:symbolDef/@xml:id)">The value in @altsym must not correspond to the @xml:id attribute of a symbolDef ancestor.</sch:assert> </sch:rule> </constraint>
         </constraintSpec>
       </attDef>
     </attList>
@@ -105,12 +90,10 @@
         </datatype>
         <valList type="semi">
           <valItem ident="coloration">
-            <desc xml:lang="en">Indicates coloration in material transcribed from a source originally in mensural
-              notation.</desc>
+            <desc xml:lang="en">Indicates coloration in material transcribed from a source originally in mensural notation.</desc>
           </valItem>
           <valItem ident="ligature">
-            <desc xml:lang="en">Marks a ligature in material transcribed from a source originally in mensural
-              notation.</desc>
+            <desc xml:lang="en">Marks a ligature in material transcribed from a source originally in mensural notation.</desc>
           </valItem>
           <valItem ident="unknown">
             <desc xml:lang="en">The function of the line is unknown.</desc>
@@ -126,8 +109,7 @@
     <desc xml:lang="en">Groups elements that group symbol definitions.</desc>
   </classSpec>
   <elementSpec ident="anchoredText" module="MEI.usersymbols">
-    <desc xml:lang="en">Container for text that is fixed to a particular page location, regardless of changes made
-      to the layout of the measures around it.</desc>
+    <desc xml:lang="en">Container for text that is fixed to a particular page location, regardless of changes made to the layout of the measures around it.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -149,19 +131,11 @@
       </rng:zeroOrMore>
     </content>
     <remarks xml:lang="en">
-      <p>This element may be used where semantic markup of the text is neither possible nor
-        desirable, such as in optical music recognition (OMR) applications. The content model here
-        is similar to paragraph without model.textcomponent and <gi scheme="MEI">pb</gi>
-        sub-elements. The starting point of the text may be identified in absolute output coordinate
-        terms using the <att>x</att> and <att>y</att> attributes or relative to the location of
-        another element using the <att>startid</att> attribute. The attributes in the
-        att.visualOffset class may be used to record horizontal, vertical, or time offsets from the
-        absolute coordinates or from the location of the referenced element.</p>
+      <p>This element may be used where semantic markup of the text is neither possible nor desirable, such as in optical music recognition (OMR) applications. The content model here is similar to paragraph without model.textcomponent and <gi scheme="MEI">pb</gi> sub-elements. The starting point of the text may be identified in absolute output coordinate terms using the <att>x</att> and <att>y</att> attributes or relative to the location of another element using the <att>startid</att> attribute. The attributes in the att.visualOffset class may be used to record horizontal, vertical, or time offsets from the absolute coordinates or from the location of the referenced element.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="curve" module="MEI.usersymbols">
-    <desc xml:lang="en">A curved line that cannot be represented by a more specific element, such as a
-      slur.</desc>
+    <desc xml:lang="en">A curved line that cannot be represented by a more specific element, such as a slur.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.curve.anl"/>
@@ -175,34 +149,14 @@
       <empty/>
     </content>
     <constraintSpec ident="symbolDef_curve_attributes_required" scheme="schematron">
-      <constraint>
-        <sch:rule context="mei:curve[ancestor::mei:symbolDef]">
-          <sch:assert test="@startid or (@x and @y)">In the symbolDef context, curve must have
-            either a startid attribute or x and y attributes.</sch:assert>
-          <sch:assert test="@endid or (@x2 and @y2)">In the symbolDef context, curve must have
-            either an endid attribute or both x2 and y2 attributes.</sch:assert>
-          <sch:assert test="@bezier or @bulge">In the symbolDef context, curve must have either a
-            bezier or bulge attribute.</sch:assert>
-        </sch:rule>
-      </constraint>
+      <constraint> <sch:rule context="mei:curve[ancestor::mei:symbolDef]"> <sch:assert test="@startid or (@x and @y)">In the symbolDef context, curve must have either a startid attribute or x and y attributes.</sch:assert> <sch:assert test="@endid or (@x2 and @y2)">In the symbolDef context, curve must have either an endid attribute or both x2 and y2 attributes.</sch:assert> <sch:assert test="@bezier or @bulge">In the symbolDef context, curve must have either a bezier or bulge attribute.</sch:assert> </sch:rule> </constraint>
     </constraintSpec>
     <remarks xml:lang="en">
-      <p>The starting point of the curve may be identified in absolute output coordinate terms using
-        the <att>x</att> and <att>y</att> attributes or relative to the location of another element
-        using the <att>startid</att> attribute. The attributes in the att.visualOffset class may be
-        used to record horizontal, vertical, or time offsets from the absolute coordinates or from
-        the location of the referenced element. Similarly, the terminal point of the curve may be
-        recorded using either the <att>x2</att> and <att>y2</att> coordinates or in relation to the
-        location of another element using the <att>endid</att> attribute. Attributes in the
-        att.visualOffset2 class maybe used to record the offsets of the ending point. The
-        <att>bulge</att> attribute or, alternatively, the <att>bezier</att> attribute, describe the
-        shape of the curve and the <att>lform</att> and <att>lwidth</att> attributes capture its
-        appearance.</p>
+      <p>The starting point of the curve may be identified in absolute output coordinate terms using the <att>x</att> and <att>y</att> attributes or relative to the location of another element using the <att>startid</att> attribute. The attributes in the att.visualOffset class may be used to record horizontal, vertical, or time offsets from the absolute coordinates or from the location of the referenced element. Similarly, the terminal point of the curve may be recorded using either the <att>x2</att> and <att>y2</att> coordinates or in relation to the location of another element using the <att>endid</att> attribute. Attributes in the att.visualOffset2 class maybe used to record the offsets of the ending point. The <att>bulge</att> attribute or, alternatively, the <att>bezier</att> attribute, describe the shape of the curve and the <att>lform</att> and <att>lwidth</att> attributes capture its appearance.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="line" module="MEI.usersymbols">
-    <desc xml:lang="en">A visual line that cannot be represented by a more specific; <abbr>i.e.</abbr>, semantic,
-      element.</desc>
+    <desc xml:lang="en">A visual line that cannot be represented by a more specific; <abbr>i.e.</abbr>, semantic, element.</desc>
     <classes>
       <memberOf key="att.common"/>
       <memberOf key="att.facsimile"/>
@@ -221,38 +175,14 @@
       </rng:zeroOrMore>
     </content>
     <constraintSpec ident="line_start-_and_end-type_attributes_required" scheme="schematron">
-      <constraint>
-        <sch:rule context="mei:line[ancestor::mei:symbolDef]">
-          <sch:assert test="@startid or (@x and @y)">When used in the symbolDef context, must have
-            either a startid attribute or x and y attributes.</sch:assert>
-          <sch:assert test="@endid or (@x2 and @y2)">When used in the symbolDef context, must have
-            either an endid attribute or both x2 and y2 attributes.</sch:assert>
-        </sch:rule>
-        <sch:rule context="mei:line[not(ancestor::mei:symbolDef)]">
-          <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real or (@x and @y)">When
-            used in the score context, must have a startid, tstamp, tstamp.ges or tstamp.real
-            attribute or both x and y attributes.</sch:assert>
-          <sch:assert test="@dur or @dur.ges or @endid or @tstamp2 or (@x2 and @y2)">When used in
-            the score context, must have an endid, dur, dur.ges, or tstamp2 attribute or both x2 and
-            y2 attributes.</sch:assert>
-        </sch:rule>
-      </constraint>
+      <constraint> <sch:rule context="mei:line[ancestor::mei:symbolDef]"> <sch:assert test="@startid or (@x and @y)">When used in the symbolDef context, must have either a startid attribute or x and y attributes.</sch:assert> <sch:assert test="@endid or (@x2 and @y2)">When used in the symbolDef context, must have either an endid attribute or both x2 and y2 attributes.</sch:assert> </sch:rule> <sch:rule context="mei:line[not(ancestor::mei:symbolDef)]"> <sch:assert test="@startid or @tstamp or @tstamp.ges or @tstamp.real or (@x and @y)">When used in the score context, must have a startid, tstamp, tstamp.ges or tstamp.real attribute or both x and y attributes.</sch:assert> <sch:assert test="@dur or @dur.ges or @endid or @tstamp2 or (@x2 and @y2)">When used in the score context, must have an endid, dur, dur.ges, or tstamp2 attribute or both x2 and y2 attributes.</sch:assert> </sch:rule> </constraint>
     </constraintSpec>
     <remarks xml:lang="en">
-      <p>The starting point of the line may be identified in absolute output coordinate terms using
-        the <att>x</att> and <att>y</att> attributes. The attributes in the att.visualOffset class
-        may be used to record horizontal, vertical, or time offsets from these absolute coordinates
-        or from the location of the element reference in the <att>startid</att> attribute.
-        Similarly, the terminal point of the line may be recorded using the <att>x2</att> and
-        <att>y2</att> attributes. Attributes in the att.visualOffset2 class maybe used to record the
-        offsets of the ending point. Textual content of the <gi scheme="MEI">line</gi> element, <abbr>e.g.</abbr>,
-        'gliss.', may be rendered with the line. The appearance of the line is captured in the
-        color, <att>form</att> and <att>width</att> attributes.</p>
+      <p>The starting point of the line may be identified in absolute output coordinate terms using the <att>x</att> and <att>y</att> attributes. The attributes in the att.visualOffset class may be used to record horizontal, vertical, or time offsets from these absolute coordinates or from the location of the element reference in the <att>startid</att> attribute. Similarly, the terminal point of the line may be recorded using the <att>x2</att> and <att>y2</att> attributes. Attributes in the att.visualOffset2 class maybe used to record the offsets of the ending point. Textual content of the <gi scheme="MEI">line</gi> element, <abbr>e.g.</abbr>, 'gliss.', may be rendered with the line. The appearance of the line is captured in the color, <att>form</att> and <att>width</att> attributes.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="mapping" module="MEI.usersymbols">
-    <desc xml:lang="en">One or more characters which are related to the parent symbol in some respect, as
-      specified by the type attribute.</desc>
+    <desc xml:lang="en">One or more characters which are related to the parent symbol in some respect, as specified by the type attribute.</desc>
     <classes>
       <memberOf key="att.common"/>
     </classes>
@@ -338,14 +268,12 @@
       </rng:zeroOrMore>
     </content>
     <remarks xml:lang="en">
-      <p>Like a chord table, a symbolTable may be shared between MEI instances through the use of an
-        external parsed entity containing the symbolTable to be shared.</p>
+      <p>Like a chord table, a symbolTable may be shared between MEI instances through the use of an external parsed entity containing the symbolTable to be shared.</p>
     </remarks>
   </elementSpec>
   <elementSpec ident="symName" module="MEI.usersymbols">
     <gloss xml:lang="en">symbol name</gloss>
-    <desc xml:lang="en">Contains the name of a symbol, expressed following Unicode
-      conventions.</desc>
+    <desc xml:lang="en">Contains the name of a symbol, expressed following Unicode conventions.</desc>
     <classes>
       <memberOf key="att.common"/>
     </classes>
@@ -355,8 +283,7 @@
   </elementSpec>
   <elementSpec ident="symProp" module="MEI.usersymbols">
     <gloss xml:lang="en">symbol property</gloss>
-    <desc xml:lang="en">Provides a name and value for some property of the parent
-      symbol.</desc>
+    <desc xml:lang="en">Provides a name and value for some property of the parent symbol.</desc>
     <classes>
       <memberOf key="att.common"/>
     </classes>
@@ -377,8 +304,7 @@
       </rng:oneOrMore>
     </content>
     <remarks xml:lang="en">
-      <p>Like a chord table, a symbolTable may be shared between mei instances through the use of an
-        external parsed entity containing the symbolTable to be shared.</p>
+      <p>Like a chord table, a symbolTable may be shared between mei instances through the use of an external parsed entity containing the symbolTable to be shared.</p>
     </remarks>
   </elementSpec>
 </specGrp>

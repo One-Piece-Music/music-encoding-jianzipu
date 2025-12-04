@@ -1,0 +1,471 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+     NOTICE: Copyright (c) by the Music Encoding Initiative (MEI) Board (formerly known as "MEI Council").
+     
+     Licensed under the Educational Community License, Version 2.0 (the "License"); you may
+     not use this file except in compliance with the License. You may obtain a copy of the License
+     at https://opensource.org/licenses/ECL-2.0.
+     
+     Unless required by applicable law or agreed to in writing, software distributed under the
+     License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS
+     OF ANY KIND, either express or implied. See the License for the specific language
+     governing permissions and limitations under the License.
+     
+     This is a derivative work based on earlier versions of the schema © 2001-2006 Perry Roland
+     and the Rector and Visitors of the University of Virginia; licensed under the Educational
+     Community License version 1.0.
+     
+     CONTACT: info@music-encoding.org
+-->
+<?xml-model href="../validation/mei_odds.rng" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<?xml-model href="../validation/mei_odds.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<specGrp xmlns="http://www.tei-c.org/ns/1.0" xmlns:rng="http://relaxng.org/ns/structure/1.0"
+         xmlns:sch="http://purl.oclc.org/dsdl/schematron" xml:id="module.MEI.jianzipu">
+  <moduleSpec ident="MEI.jianzipu">
+    <desc xml:lang="en">Jianzipu component declarations.</desc>
+  </moduleSpec>
+  <macroSpec ident="data.XIANNUMBER" module="MEI.jianzipu" type="dt"> <!--弦-->
+    <desc xml:lang="en">Xian (string) number attribute values.</desc>
+    <content>
+      <rng:data type="positiveInteger">
+        <rng:param name="minInclusive">1</rng:param>
+        <rng:param name="maxInclusive">7</rng:param>
+      </rng:data>
+    </content>
+  </macroSpec>
+  <macroSpec ident="data.HUINUMBER" module="MEI.jianzipu" type="dt"> <!--徽-->
+    <desc xml:lang="en">Hui position (the position on the string, fret) attribute values.</desc>
+    <content>
+      <rng:data type="positiveInteger">
+        <rng:param name="minInclusive">1</rng:param>
+        <rng:param name="maxInclusive">13</rng:param>
+      </rng:data>
+    </content>
+  </macroSpec>
+  <macroSpec ident="data.FENNUMBER" module="MEI.jianzipu" type="dt"> <!--分-->
+    <desc xml:lang="en">Fen position (fractional position between two Hui positions) attribute values.</desc>
+    <content>
+      <rng:data type="positiveInteger">
+        <rng:param name="minInclusive">1</rng:param>
+        <rng:param name="maxInclusive">9</rng:param>
+      </rng:data>
+    </content>
+  </macroSpec>
+  <macroSpec ident="data.TONETYPE" module="MEI.jianzipu" type="dt">
+    <desc xml:lang="en">The type of Guqin tone specified: san (open string), an (stopped note), and fan (harmonic).</desc>
+    <content>
+      <valList type="closed">
+        <valItem ident="san"/> <!-- 散 -->
+        <valItem ident="an"/> <!-- 按 -->
+        <valItem ident="fan"/> <!-- 泛 -->
+      </valList>
+    </content>
+  </macroSpec>
+  <macroSpec ident="data.LHFINGER" module="MEI.jianzipu" type="dt">
+    <desc xml:lang="en">The finger of the left hand attribute values.</desc>
+    <content>
+      <valList type="closed">
+        <valItem ident="da"> <!-- 大指 -->
+          <desc xml:lang="en">The thumb finger of left hand.</desc>
+        </valItem>
+        <valItem ident="shi"> <!-- 食指 -->
+          <desc xml:lang="en">The index finger of left hand.</desc>
+        </valItem>
+        <valItem ident="zhong"> <!-- 中指 -->
+          <desc xml:lang="en">The middle finger of left hand.</desc>
+        </valItem>
+        <valItem ident="ming"> <!-- 名指 -->
+          <desc xml:lang="en">The ring finger of left hand.</desc>
+        </valItem>
+        <valItem ident="gui"> <!-- 跪 -->
+          <desc xml:lang="en">Flex the ring finger of the left hand and press the string with the outer side of the last joint.</desc>
+        </valItem>
+      </valList>
+    </content>
+  </macroSpec>
+  <macroSpec ident="data.LHTECHNIQUE.PRIMARY" module="MEI.jianzipu" type="dt">
+    <desc xml:lang="en">The primary performance techniques of the left hand attribute values.</desc>
+    <content>
+      <valList type="semi"> <!-- only include the most common used ones, more techniques will be included in the future -->
+        <valItem ident="chuo"> <!-- 绰 -->
+          <desc xml:lang="en">The left hand moves to the right to the desired pitch thus creating an upward glissando.</desc>
+        </valItem>
+        <valItem ident="zhu"> <!-- 注 -->
+          <desc xml:lang="en">The left hand moves to the left of the desired pitch thus creating a sliding tone.</desc>
+        </valItem>
+      </valList>
+    </content>
+  </macroSpec>
+  <macroSpec ident="data.LHTECHNIQUE.AUXILIARY" module="MEI.jianzipu" type="dt">
+    <desc xml:lang="en">The auxiliary performance techniques of the left hand attribute values.</desc>
+    <content>
+      <valList type="semi"> <!-- only include the most common used ones, more techniques will be included in the future -->
+        <valItem ident="yin"> <!-- 吟 -->
+          <desc xml:lang="en">The left hand presses the string and makes a continuous swing on both sides of the position, i.e. the vibrato of a general string instrument.</desc>
+        </valItem>
+        <valItem ident="nao"> <!-- 猱 -->
+          <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="shang"> <!-- 上 -->
+          <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="xia"> <!-- 下 -->
+          <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="jinfu"> <!-- 进复 -->
+          <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="tuifu"> <!-- 退复 -->
+          <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="qiaqi"> <!-- 掐起 -->
+          <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="zhuaqi"> <!-- 爪起 -->
+          <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="daiqi"> <!-- 带起 -->
+          <desc xml:lang="en"></desc>
+        </valItem>
+      </valList>
+    </content>
+  </macroSpec>
+  <macroSpec ident="data.RHTECHNIQUE.SINGLE" module="MEI.jianzipu" type="dt">
+    <desc xml:lang="en">The single-string performance technique of the right hand attribute values.</desc>
+    <content>
+      <valList type="semi"> <!-- only include the most common used ones, more techniques will be included in the future -->
+        <valItem ident="tuo"> <!--托-->
+				  <desc xml:lang="en">Right hand thumb plucks the string outward.</desc>
+        </valItem>
+        <valItem ident="pi"> <!--劈-->
+          <desc xml:lang="en">Right hand thumb plucks the string inward.</desc>
+        </valItem>
+        <valItem ident="tiao"> <!--挑-->
+          <desc xml:lang="en">Right hand index finger plucks the string outward.</desc>
+        </valItem>
+        <valItem ident="mo"> <!--抹-->
+          <desc xml:lang="en">Right hand index finger plucks the string inward.</desc>
+        </valItem>
+        <valItem ident="ti"> <!--剔-->
+          <desc xml:lang="en">Right hand middle finger plucks the string outward.</desc>
+        </valItem>
+        <valItem ident="gou"> <!--勾-->
+          <desc xml:lang="en">Right hand middle finger plucks the string inward.</desc>
+        </valItem>
+        <valItem ident="zhai"> <!--摘-->
+          <desc xml:lang="en">Right hand ring finger plucks the string outward.</desc>
+        </valItem>
+        <valItem ident="da"> <!--打-->
+          <desc xml:lang="en">Right hand ring finger plucks the string inward.</desc>
+        </valItem>
+      </valList>
+    </content>
+  </macroSpec>
+  <macroSpec ident="data.RHTECHNIQUE.COMPOUND" module="MEI.jianzipu" type="dt">
+    <desc xml:lang="en">The compound performance technique of the right hand attribute values.</desc>
+    <content>
+      <valList type="semi"> <!-- only include the most common used ones, more techniques will be included in the future -->
+        <valItem ident="li"> <!--历-->
+          <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="tan"> <!--弹-->
+				  <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="shuangtan"> <!--双弹-->
+				  <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="cuo"> <!--撮-->
+				  <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="bo"> <!--拨-->
+				  <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="ci"> <!--刺-->
+				  <desc xml:lang="en"></desc>
+        </valItem>
+      </valList>
+    </content>
+  </macroSpec>
+  <macroSpec ident="data.EXPRESSIVEMARK" module="MEI.jianzipu" type="dt">
+    <desc xml:lang="en">The tempo and dynamic-related attribute values.</desc>
+    <content>
+      <valList type="semi"> <!-- only include the most common used ones, more techniques will be included in the future -->
+        <valItem ident="ji"> <!--急-->
+				  <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="huan"> <!--缓-->
+				  <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="jin"> <!--紧-->
+				  <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="man"> <!--慢-->
+				  <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="qing"> <!--轻-->
+				  <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="zhong"> <!--重-->
+				  <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="xi"> <!--息-->
+				  <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="shaoji"> <!--少息-->
+				  <desc xml:lang="en"></desc>
+        </valItem>
+      </valList>
+    </content>
+  </macroSpec>
+  <macroSpec ident="data.STRUCTURALMARK" module="MEI.jianzipu" type="dt">
+    <desc xml:lang="en">The structural attribute values.</desc>
+    <content>
+      <valList type="semi"> <!-- only include the most common used ones, more techniques will be included in the future -->
+        <valItem ident="zaizuo"> <!--再作-->
+				  <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="congtouzaizuo"> <!--从头再作-->
+				  <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="gou"> <!--勾-->
+				  <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="conggouzaizuo"> <!--从勾再作-->
+				  <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="quzhong"> <!--曲终-->
+				  <desc xml:lang="en"></desc>
+        </valItem>
+      </valList>
+    </content>
+  </macroSpec>
+  <macroSpec ident="data.GENERALMARK" module="MEI.jianzipu" type="dt">
+    <desc xml:lang="en">The general attribute values.</desc>
+    <content>
+      <valList type="semi"> <!-- only include the most common used ones, more techniques will be included in the future -->
+        <valItem ident="jiu"> <!--就-->
+				  <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="zhi"> <!--至-->
+				  <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="ci"> <!--次-->
+				  <desc xml:lang="en"></desc>
+        </valItem>
+        <valItem ident="mo"> <!--末-->
+				  <desc xml:lang="en"></desc>
+        </valItem>
+      </valList>
+    </content>
+  </macroSpec>
+
+  <!-- TODO: add Guqin tuning standards when available -->
+  <!-- <macroSpec ident="data.COURSETUNING" module="MEI.stringtab" type="dt">
+    <desc xml:lang="en">Standard course tunings.</desc>
+    <content>
+      <valList type="semi">
+        <valItem ident="guitar.standard">
+          <desc xml:lang="en">Standard tuning for current guitars. The courses are tuned to E2 A2 D3 G3 B3 E4.</desc>
+        </valItem>
+        <valItem ident="guitar.drop.D">
+          <desc xml:lang="en">Drop D tuning for guitars. The lowest course is tuned down to D, while all other courses are kept to their regular pitches. D2 A2 D3 G3 B3 E4.</desc>
+        </valItem>
+        <valItem ident="guitar.open.D">
+          <desc xml:lang="en">Open D tuning for guitars. D2 A2 D3 F3s A3 D4.</desc>
+        </valItem>
+        <valItem ident="lute.renaissance.6">
+          <desc xml:lang="en">Renaissance tuning for lutes with 6 courses. G2 C3 F3 A3 D4 G4.</desc>
+        </valItem>
+        <valItem ident="lute.baroque.d.major">
+          <desc xml:lang="en">Baroque tuning for lutes with 6 stable courses, and additional bass courses tuned to the key of D Major. A2 D3 F3s A3 D4 F4s for the main six courses, and bass courses descending in pitch from G2, F2s, etc., depending on the size of the instrument.</desc>
+        </valItem>
+      </valList>
+    </content>
+  </macroSpec> -->
+
+  <classSpec ident="att.jianzipu.position" module="MEI.jianzipu" type="atts">
+    <desc xml:lang="en">Attributes describing the string position on the Guqin.</desc>
+    <attList>
+      <attDef ident="xian" usage="opt">
+        <desc xml:lang="en">The xian (string) number (1-7).</desc>
+        <datatype>
+          <rng:ref name="data.XIANNUMBER"/>
+        </datatype>
+      </attDef>
+      <attDef ident="hui" usage="opt">
+        <desc xml:lang="en">The hui (fret) position (1-13).</desc>
+        <datatype>
+          <rng:ref name="data.HUINUMBER"/>
+        </datatype>
+      </attDef>
+      <attDef ident="fen" usage="opt">
+        <desc xml:lang="en">The fen (sub-division of hui) position (1-9).</desc>
+        <datatype>
+          <rng:ref name="data.FENNUMBER"/>
+        </datatype>
+      </attDef>
+    </attList>
+  </classSpec>
+  <classSpec ident="att.jianzipu.toneType" module="MEI.jianzipu" type="atts">
+    <desc xml:lang="en">Attributes describing the tone type on the Guqin.</desc>
+    <attList>
+      <attDef ident="tone.type" usage="opt">
+        <desc xml:lang="en">The type of Guqin tone specified: san (open string), an (stopped note), and fan (harmonic).</desc>
+        <datatype>
+          <rng:ref name="data.TONETYPE"/>
+        </datatype>
+      </attDef>
+    </attList>
+  </classSpec>
+  <classSpec ident="att.jianzipu.lhFinger" module="MEI.jianzipu" type="atts">
+    <desc xml:lang="en">Attributes identifying the left hand finger.</desc>
+    <attList>
+      <attDef ident="lh.finger" usage="opt">
+        <datatype><rng:ref name="data.LHFINGER"/></datatype>
+      </attDef>
+    </attList>
+  </classSpec>
+  <classSpec ident="att.jianzipu.lhPrimaryTech" module="MEI.jianzipu" type="atts">
+    <desc xml:lang="en">Attributes for primary LH techniques, used in zhengzi.</desc>
+    <attList>
+      <attDef ident="lh.tech" usage="opt">
+        <desc xml:lang="en">Primary technique (e.g., chuo, zhu).</desc>
+        <datatype>
+            <rng:ref name="data.LHTECHNIQUE.PRIMARY"/>
+        </datatype>
+      </attDef>
+    </attList>
+  </classSpec>
+  <classSpec ident="att.jianzipu.lhAuxTech" module="MEI.jianzipu" type="atts">
+    <desc xml:lang="en">Attributes for auxiliary LH techniques, used in pangzi.</desc>
+    <attList>
+      <attDef ident="lh.tech" usage="req">
+        <desc xml:lang="en">Auxiliary technique (e.g., yin, shang).</desc>
+        <datatype>
+            <rng:ref name="data.LHTECHNIQUE.AUXILIARY"/>
+        </datatype>
+      </attDef>
+    </attList>
+  </classSpec>
+  <classSpec ident="att.jianzipu.rhTech" module="MEI.jianzipu" type="atts">
+    <desc xml:lang="en">Attributes for right hand techniques.</desc>
+    <attList>
+      <attDef ident="rh.tech" usage="opt">
+        <datatype>
+          <rng:choice>
+            <rng:ref name="data.RHTECHNIQUE.SINGLE"/>
+            <rng:ref name="data.RHTECHNIQUE.COMPOUND"/>
+          </rng:choice>
+        </datatype>
+      </attDef>
+    </attList>
+  </classSpec>
+  <classSpec ident="att.jianzipu.marks" module="MEI.jianzipu" type="atts">
+    <desc xml:lang="en">Attributes for expressive (tempo, dynamics), structural (repeat, end), or general (jiu, zhi, etc.) marks in pangzhu.</desc>
+    <attList>
+      <attDef ident="mark.expressive" usage="opt">
+        <desc xml:lang="en">Expressive marks (tempo, dynamics).</desc>
+        <datatype><rng:ref name="data.EXPRESSIVEMARK"/></datatype>
+      </attDef>
+      <attDef ident="mark.struct" usage="opt">
+        <desc xml:lang="en">Structural marks (repeat, end).</desc>
+        <datatype><rng:ref name="data.STRUCTURALMARK"/></datatype>
+      </attDef>
+      <attDef ident="mark.general" usage="opt">
+        <desc xml:lang="en">General marks (jiu, zhi, etc.).</desc>
+        <datatype><rng:ref name="data.GENERALMARK"/></datatype>
+      </attDef>
+    </attList>
+  </classSpec>
+  <classSpec ident="model.layerPart.jianzipu" module="MEI.jianzipu" type="model">
+    <desc xml:lang="en">Groups notated events at the layer level that are shared by the jianzipu repertoires.</desc>
+    <classes>
+    <memberOf key="model.layerPart"/>
+    </classes>
+  </classSpec>
+
+  <elementSpec ident="zPart" module="MEI.jianzipu">
+    <desc xml:lang="en">A component of a Zhengzi, used for multi-string events or complex clusters.</desc>
+    <classes>
+      <memberOf key="att.basic"/>
+      <memberOf key="att.classed"/>
+      <memberOf key="att.linking"/>
+      <memberOf key="att.nNumberLike"/>
+      <memberOf key="att.jianzipu.position"/>
+      <memberOf key="att.jianzipu.toneType"/>
+      <memberOf key="att.jianzipu.lhFinger"/>
+      <memberOf key="att.jianzipu.lhPrimaryTech"/>
+    </classes>
+    <content>
+      <rng:empty/>
+    </content>
+  </elementSpec>
+  <elementSpec ident="zhengzi" module="MEI.jianzipu">
+    <desc xml:lang="en">A standard Jianzipu character cluster.</desc>
+    <classes>
+      <memberOf key="att.basic"/>
+      <memberOf key="att.classed"/>
+      <memberOf key="att.facsimile"/>
+      <memberOf key="att.labelled"/>
+      <memberOf key="att.linking"/>
+      <memberOf key="att.nNumberLike"/>
+      <memberOf key="att.jianzipu.position"/>
+      <memberOf key="att.jianzipu.toneType"/>
+      <memberOf key="att.jianzipu.lhFinger"/>
+      <memberOf key="att.jianzipu.lhPrimaryTech"/>
+      <memberOf key="att.jianzipu.rhTech"/>
+      <memberOf key="model.eventLike"/>
+      <memberOf key="model.layerPart.jianzipu"/>
+    </classes>
+    <content>
+      <rng:zeroOrMore>
+        <rng:ref name="zPart"/>
+      </rng:zeroOrMore>
+    </content>
+  </elementSpec>
+  <elementSpec ident="pangzi" module="MEI.jianzipu">
+    <desc xml:lang="en">A side character representing auxiliary techniques or movements.</desc>
+    <classes>
+      <memberOf key="att.basic"/>
+      <memberOf key="att.classed"/>
+      <memberOf key="att.facsimile"/>
+      <memberOf key="att.labelled"/>
+      <memberOf key="att.linking"/>
+      <memberOf key="att.nNumberLike"/>
+      <memberOf key="att.jianzipu.position"/>
+      <memberOf key="att.jianzipu.lhAuxTech"/>
+      <memberOf key="model.eventLike"/>
+      <memberOf key="model.layerPart.jianzipu"/>
+    </classes>
+    <content>
+      <rng:empty/>
+    </content>
+  </elementSpec>
+  <elementSpec ident="pangzhu" module="MEI.jianzipu">
+    <desc xml:lang="en">A commentary or marking character (structural, expressive, or general).</desc>
+    <classes>
+      <memberOf key="att.basic"/>
+      <memberOf key="att.classed"/>
+      <memberOf key="att.facsimile"/>
+      <memberOf key="att.labelled"/>
+      <memberOf key="att.linking"/>
+      <memberOf key="att.nNumberLike"/>
+      <memberOf key="att.jianzipu.marks"/>
+      <memberOf key="model.eventLike"/>
+      <memberOf key="model.layerPart.jianzipu"/>
+    </classes>
+    <content>
+      <rng:empty/>
+    </content>
+
+    <constraintSpec ident="check_pangzhu_attributes" scheme="schematron">
+      <constraint>
+        <sch:rule context="mei:pangzhu">
+          <sch:assert test="count(@mark.expressive | @mark.struct | @mark.general) = 1">
+            A &lt;pangzhu&gt; element must contain exactly one of the attributes: @mark.expressive, @mark.struct, or @mark.general.
+          </sch:assert>
+        </sch:rule>
+      </constraint>
+    </constraintSpec>
+  </elementSpec>
+</specGrp>
